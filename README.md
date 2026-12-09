@@ -76,6 +76,14 @@ Utilize apenas dados fictícios durante os testes. Não insira CPFs, nomes ou ou
 
 O armazenamento demonstrativo em JSON no ambiente de hospedagem não deve ser considerado persistente ou adequado para uso em produção.
 
+### Histórico temporário de carteirinhas
+
+Atualmente, o Sistema do Torcedor ainda não conta com uma estrutura de banco de dados permanente e adequada para armazenar todo o histórico de carteirinhas.
+
+Por esse motivo, os registros do histórico são temporários e poderão desaparecer após aproximadamente **1 hora**. Esse prazo é apenas uma estimativa, não uma garantia de permanência dos dados.
+
+Em futuras atualizações, pretende-se implementar um banco de dados mais robusto, que permita armazenar as informações com maior segurança, estabilidade e persistência.
+
 ## 👨‍💻 Desenvolvedor
 
 Projeto desenvolvido por **Luiz Fernando**.
