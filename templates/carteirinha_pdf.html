@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Carteirinha do Torcedor</title>
+
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0b1728;
+            font-family: Arial, sans-serif;
+        }
+
+        /* CADA FACE OCUPA UMA PÁGINA */
+
+        .pagina-cartao {
+            width: 297mm;
+            height: 210mm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            page-break-after: always;
+            break-after: page;
+        }
+
+        .pagina-cartao:last-child {
+            page-break-after: auto;
+            break-after: auto;
+        }
+
+        /* CARTÃO */
+
+
+        .face {
+            position: relative;
+            width: 85.6mm;
+            height: 53.98mm;
+            padding: 3mm;
+            overflow: hidden;
+            border-radius: 3mm;
+            box-sizing: border-box;
+        }
+
+        /* PRETA E DOURADA */
+        .face.preta-dourada {
+            background:
+                repeating-linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.025) 0px,
+                    rgba(255, 255, 255, 0.025) 1px,
+                    transparent 1px,
+                    transparent 5px),
+                linear-gradient(120deg,
+                    #171717,
+                    #292929,
+                    #111111);
+            color: #ffffff;
+            border: 1mm solid #c9a646;
+        }
+
+        /* BRANCA E DOURADA */
+        .face.branca-dourada {
+            background:
+                repeating-linear-gradient(135deg,
+                    rgba(0, 0, 0, 0.018) 0px,
+                    rgba(0, 0, 0, 0.018) 1px,
+                    transparent 1px,
+                    transparent 5px),
+                linear-gradient(120deg,
+                    #ffffff,
+                    #eeeeee,
+                    #ffffff);
+            color: #171717;
+            border: 1mm solid #b9b9b9;
+        }
+
+        .face.preta-dourada strong {
+            color: #e2c36b;
+        }
+
+        .face.branca-dourada strong {
+            color: #98751e;
+        }
+
+        .face.preta-dourada .aviso-carteirinha {
+            background: linear-gradient(90deg,
+                    #080808,
+                    #292929,
+                    #080808);
+            color: #ffffff;
+        }
+
+        /* CABEÇALHO */
+
+        .cabecalho-carteirinha {
+            height: 8mm;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3mm;
+        }
+
+        .cabecalho-carteirinha h2 {
+            flex: 1;
+            margin: 0;
+            text-align: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .bandeira-brasil {
+            position: relative;
+            flex-shrink: 0;
+            display: block;
+            width: 7mm;
+            height: 4.5mm;
+            background: #009b3a;
+            border: 0.2mm solid #c9a646;
+        }
+
+        .escudo-time {
+            display: block;
+            width: 9mm;
+            height: 9mm;
+            flex-shrink: 0;
+            object-fit: contain;
+            margin-left: 2mm;
+            padding: 0.5mm;
+            background: #ffffff;
+            border: 0.4mm solid #d4af37;
+            border-radius: 2mm;
+        }
+
+        .bandeira-brasil .losango {
+            position: absolute;
+            width: 3mm;
+            height: 3mm;
+            background: #ffdf00;
+            top: 0.55mm;
+            left: 1.8mm;
+            transform: rotate(45deg);
+        }
+
+        .bandeira-brasil .circulo {
+            position: absolute;
+            width: 1.5mm;
+            height: 1.5mm;
+            background: #002776;
+            border-radius: 50%;
+            top: 1.5mm;
+            left: 2.55mm;
+        }
+
+        .linha-dourada {
+            display: block;
+            width: 100%;
+            height: 0;
+            border: none;
+            border-top: 0.6mm solid #c9a646;
+            margin: 2mm 0 3mm;
+        }
+
+        /* FRENTE */
+
+        .grupo-informacoes {
+            position: relative;
+            display: grid;
+            grid-template-columns: 20mm 1fr;
+            column-gap: 4mm;
+            align-items: center;
+            height: 27mm;
+            width: 100%;
+        }
+
+        .foto-torcedor {
+            width: 20mm;
+            height: 25mm;
+            overflow: hidden;
+            border: 0.7mm solid #d4af37;
+            border-radius: 1.5mm;
+        }
+
+        .foto-torcedor img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lista-informacoes {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2.1mm;
+            min-width: 0;
+            padding-right: 13mm;
+        }
+
+        .lista-informacoes p {
+            margin: 0;
+            font-size: 6.5pt;
+            line-height: 1.1;
+            color: white;
+            white-space: normal;
+        }
+
+        strong {
+            color: #d8b957;
+        }
+
+        /*SELO */
+        .selo-destaque {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 12mm;
+            height: 12mm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1mm double #d4af37;
+            border-radius: 50%;
+            background: radial-gradient(circle, #292929, #050505);
+            color: #e5c15b;
+            font-size: 17px;
+        }
+
+        /* ANEL INTERNO */
+        .selo-destaque::before {
+            content: "";
+            position: absolute;
+            inset: 1.2mm;
+            border: 0.35mm solid rgba(255, 245, 190, 0.9);
+            border-radius: 50%;
+        }
+
+        /* BRILHO INTERNO */
+        .selo-destaque::after {
+            content: "";
+            position: absolute;
+            top: 1mm;
+            left: 2mm;
+            width: 3mm;
+            height: 1mm;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.55);
+            transform: rotate(-35deg);
+        }
+
+        /* MENSAGEM INFERIOR */
+
+        .aviso-carteirinha {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            margin: 0;
+            padding: 1.5mm;
+            border-top: 0.7mm solid #c9a646;
+            background: #171717;
+            color: white;
+            text-align: center;
+            font-size: 6px;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        /* VERSO */
+
+        .conteudo-verso {
+            position: absolute;
+            top: 5mm;
+            left: 3mm;
+            right: 3mm;
+            height: 28mm;
+            display: flex;
+            align-items: center;
+            gap: 4mm;
+        }
+
+        .area-qr {
+            flex: 0 0 25mm;
+            width: 25mm;
+            height: 25mm;
+            padding: 1mm;
+            background: white;
+            border: 0.7mm solid #c9a646;
+            border-radius: 1.5mm;
+        }
+
+        .area-qr img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .dados-verso {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dados-verso p {
+            margin: 2mm 0;
+            font-size: 6.5pt;
+            line-height: 1.2;
+            color: white;
+        }
+
+        /* AVISOS */
+
+        .avisos-verso {
+            position: absolute;
+            left: 3mm;
+            right: 3mm;
+            bottom: 2mm;
+            padding-top: 2mm;
+            border-top: 0.5mm solid #c9a646;
+            text-align: center;
+        }
+
+        .avisos-verso p {
+            margin: 1px 0;
+            font-size: 5.5px;
+            line-height: 1.2;
+            color: white;
+        }
+
+
+        /* ==========================================
+   CORREÇÃO EXCLUSIVA DO PDF BRANCO E DOURADO
+   NÃO AFETA A VERSÃO PRETA
+========================================== */
+
+        .branca-dourada .frente-carteirinha,
+        .branca-dourada .verso-carteirinha {
+            color: #171717 !important;
+        }
+
+        /* Dados da frente */
+        .branca-dourada .lista-informacoes,
+        .branca-dourada .lista-informacoes p {
+            color: #171717 !important;
+        }
+
+        /* Títulos e textos do cabeçalho */
+        .branca-dourada .cabecalho-carteirinha h2 {
+            color: #171717 !important;
+        }
+
+        /* Etiquetas douradas */
+        .branca-dourada .lista-informacoes strong,
+        .branca-dourada .dados-verso strong {
+            color: #98751e !important;
+        }
+
+        /* Dados do verso */
+        .branca-dourada .dados-verso,
+        .branca-dourada .dados-verso p {
+            color: #171717 !important;
+        }
+
+        /* Avisos do verso */
+        .branca-dourada .avisos-verso,
+        .branca-dourada .avisos-verso p {
+            color: #222222 !important;
+        }
+
+        /* Mantém a faixa escura e a frase branca da frente */
+        .branca-dourada .aviso-carteirinha {
+            background: #111111 !important;
+            color: #ffffff !important;
+        }
+
+        /* Mantém a linha dourada */
+        .branca-dourada .avisos-verso {
+            border-top-color: #c9a646 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PÁGINA 1: FRENTE -->
+
+    <section class="pagina-cartao">
+
+        <div class="face {% if torcedor['ANO DE TORCIDA'] >= 10 %}preta-dourada{% else %}branca-dourada{% endif %}">
+
+
+            <div class="cabecalho-carteirinha">
+
+                <span class="bandeira-brasil">
+                    <span class="losango"></span>
+                    <span class="circulo"></span>
+                </span>
+
+                <h2>CARTEIRINHA DO TORCEDOR</h2>
+
+                {% if escudo_base64 %}
+                <img src="{{ escudo_base64 }}" class="escudo-time" alt="Escudo do {{ torcedor['TIME'] }}">
+                {% endif %}
+
+            </div>
+
+            <hr class="linha-dourada">
+
+            <div class="grupo-informacoes">
+
+                {% if torcedor.get('FOTO') and foto_base64 %}
+                <div class="foto-torcedor">
+                    <img src="{{ foto_base64 }}" alt="Foto do torcedor">
+                </div>
+                {% endif %}
+
+                <div class="lista-informacoes">
+
+                    <p>
+                        <strong>NOME:</strong>
+                        {{ torcedor["NOME"] }}
+                    </p>
+
+                    {% if torcedor.get("CPF") %}
+                    <p>
+                        <strong>CPF:</strong>
+                        {{ torcedor["CPF"] }}
+                    </p>
+                    {% endif %}
+
+                    <p>
+                        <strong>TIME:</strong>
+                        {{ torcedor["TIME"] }}
+                    </p>
+
+                    <p>
+                        <strong>DESDE:</strong>
+                        {{ torcedor["DESDE"] }}
+                    </p>
+
+                    <p>
+                        <strong>CÓDIGO:</strong>
+                        {{ torcedor["CODIGO"] }}
+                    </p>
+
+                </div>
+
+                {% if torcedor["ANO DE TORCIDA"] >= 10
+                and torcedor["NOTA"] >= 8 %}
+                <div class="selo-destaque">★</div>
+                {% endif %}
+
+            </div>
+
+            <p class="aviso-carteirinha">
+                Sua paixão pelo futebol fica registrada aqui!
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PÁGINA 2: VERSO -->
+
+    <section class="pagina-cartao">
+
+        <div class="face {% if torcedor['ANO DE TORCIDA'] >= 10 %}preta-dourada{% else %}branca-dourada{% endif %}">
+
+            <div class="conteudo-verso">
+
+                <div class="area-qr">
+                    <img src="{{ qr_code }}" alt="QR Code da carteirinha" class="qr-carteirinha">
+                </div>
+
+                <div class="dados-verso">
+
+                    <p>
+                        <strong>ANOS DE TORCIDA:</strong>
+                        {{ torcedor["ANO DE TORCIDA"] }}
+                    </p>
+
+                    <p>
+                        <strong>NOTA:</strong>
+                        {{ torcedor["NOTA"] }}/10
+                    </p>
+
+                    <p>
+                        <strong>EMISSÃO:</strong>
+                        {{ data_emissao }}
+                    </p>
+
+                    <p>
+                        <strong>VALIDADE:</strong>
+                        {{ data_validade }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="avisos-verso">
+
+                <p>
+                    DOCUMENTO VÁLIDO EM TODO O TERRITÓRIO NACIONAL.
+                </p>
+
+                <p>
+                    PARA IDENTIFICAÇÃO NO SISTEMA DO TORCEDOR.
+                </p>
+
+                <p>
+                    NÃO SUBSTITUI DOCUMENTOS OFICIAIS.
+                </p>
+
+                <p>
+                    O SELO ESPECIAL É EXCLUSIVO PARA TORCEDORES DE VERDADE.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

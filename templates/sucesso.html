@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carteirinha do Torcedor</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        /* =====================================
+   PÁGINA DE CADASTRO CONCLUÍDO
+   SEM ALTERAR A CARTEIRINHA
+===================================== */
+
+        .area-sucesso {
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 45px 24px 35px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .painel-confirmacao {
+            width: 100%;
+            max-width: 720px;
+            margin: 0 auto 28px;
+            padding: 28px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(145deg, #142943, #0e1c2e);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 16px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .painel-confirmacao:hover {
+            box-shadow:
+                0 0 18px rgba(212, 175, 55, 0.30),
+                0 0 40px rgba(212, 175, 55, 0.16),
+                0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .icone-sucesso {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 17px;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.10);
+            color: #e5c45b;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .painel-confirmacao h1 {
+            width: 100%;
+            margin: 0 0 15px;
+            text-align: center;
+            font-size: 30px;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .mensagem-sucesso {
+            width: 100%;
+            margin: 0 0 15px;
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .nome-cadastrado {
+            margin: 0 0 17px;
+            color: #e5c45b;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .codigo-acesso {
+            width: 100%;
+            max-width: 340px;
+            padding: 13px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 9px;
+            color: #e2e8f0;
+            text-align: center;
+        }
+
+        .codigo-acesso span {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .codigo-acesso strong {
+            color: #f5d77a;
+            font-size: 22px;
+            letter-spacing: 3px;
+        }
+
+        .titulo-carteirinha {
+            width: 100%;
+            margin: 12px 0 20px;
+            color: #ffffff;
+            font-size: 25px;
+            text-align: center;
+        }
+
+        .visualizacao-carteirinha {
+            margin: 10px auto 25px;
+        }
+
+        .botoes-sucesso {
+            width: 100%;
+            max-width: 680px;
+            margin: 15px auto 20px;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        #instrucao-carteirinha {
+            width: 100%;
+            margin: 8px auto 25px;
+            color: #b8c5d6;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .area-sucesso>.voltar {
+            width: 100%;
+            max-width: 325px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            text-align: center;
+        }
+
+        /* CHAVE DE RECUPERAÇÃO */
+
+        .area-chave-recuperacao {
+            width: 100%;
+            max-width: 420px;
+            margin-top: 20px;
+            padding: 18px;
+            box-sizing: border-box;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .area-chave-recuperacao h2 {
+            margin: 0 0 10px;
+            color: #f5d77a;
+            font-size: 17px;
+        }
+
+        .area-chave-recuperacao p {
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .chave-recuperacao {
+            display: block;
+            margin: 15px 0;
+            padding: 13px 8px;
+            background: #081321;
+            border: 1px dashed #d4af37;
+            border-radius: 8px;
+            color: #f5d77a;
+            font-size: 19px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            overflow-wrap: anywhere;
+        }
+
+        .botao-copiar-chave {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #c9a646, #f5d77a);
+            border: 1px solid #a47b20;
+            border-radius: 8px;
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .aviso-chave {
+            margin-top: 12px;
+            color: #fca5a5 !important;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 600px) {
+            .area-sucesso {
+                padding: 25px 14px;
+            }
+
+            .painel-confirmacao {
+                padding: 24px 16px;
+                margin-bottom: 22px;
+            }
+
+            .painel-confirmacao h1 {
+                font-size: 24px;
+            }
+
+            .mensagem-sucesso {
+                font-size: 14px;
+            }
+
+            .nome-cadastrado {
+                font-size: 18px;
+            }
+
+            .titulo-carteirinha {
+                font-size: 21px;
+            }
+
+            .botoes-sucesso {
+                padding: 0 5px;
+            }
+
+            .area-sucesso>.voltar {
+                max-width: 100%;
+            }
+        }
+
+
+        .area-sucesso {
+            width: 100%;
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .visualizacao-carteirinha {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            perspective: 1200px;
+            margin: 30px auto;
+        }
+
+        .cartao-sucesso {
+            position: relative;
+            width: 85.6mm;
+            height: 53.98mm;
+            max-width: 95vw;
+            transform-style: preserve-3d;
+            transition: transform 0.8s ease;
+        }
+
+        .cartao-sucesso.virada {
+            transform: rotateY(180deg);
+        }
+
+        .cartao-sucesso .frente-carteirinha,
+        .cartao-sucesso .verso-carteirinha {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            padding: 3mm;
+            overflow: hidden;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .cartao-sucesso .frente-carteirinha {
+            transform: rotateY(0deg);
+        }
+
+        .cartao-sucesso .verso-carteirinha {
+            transform: rotateY(180deg);
+        }
+
+        .cartao-sucesso .grupo-informacoes {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 4mm;
+        }
+
+        .cartao-sucesso .foto-torcedor {
+            position: relative;
+            order: 1;
+            flex: 0 0 25mm;
+            width: 25mm;
+            height: 32mm;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .cartao-sucesso .foto-torcedor img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .cartao-sucesso .lista-informacoes {
+            order: 2;
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* ESCUDO DO TIME NA CARTEIRINHA */
+        .cartao-sucesso .linha-time {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cartao-sucesso .escudo-time-sucesso {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        /* SELO ORIGINAL DOURADO */
+        .cartao-sucesso .grupo-informacoes {
+            position: relative;
+        }
+
+        .cartao-sucesso .selo-destaque {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 12mm;
+            height: 12mm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1mm double #d4af37;
+            border-radius: 50%;
+            background: radial-gradient(circle, #292929, #050505);
+            color: #e5c15b;
+            font-size: 17px;
+        }
+
+        .conteudo-verso {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 8px;
+        }
+
+        .area-qr img {
+            width: 25mm;
+            height: 25mm;
+            object-fit: contain;
+        }
+
+        .dados-verso {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .avisos-verso {
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .avisos-verso p {
+            margin: 3px 0;
+            font-size: 7px;
+        }
+
+        .botoes-sucesso {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px auto;
+        }
+
+        .baixar-pdf,
+        .virar-carteirinha {
+            display: block;
+            width: fit-content;
+            margin: 0;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-weight: 900;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .baixar-pdf {
+            background: linear-gradient(135deg, #c9a646, #f5d77a);
+            color: #111;
+            border: 2px solid #a47b20;
+        }
+
+        .virar-carteirinha {
+            background: #171717;
+            color: #e2c36b;
+            border: 2px solid #c9a646;
+        }
+
+        .baixar-pdf:hover,
+        .virar-carteirinha:hover {
+            transform: scale(1.04);
+        }
+
+        @media (max-width: 600px) {
+            .cartao-sucesso {
+                width: 95vw;
+                height: calc(95vw * 53.98 / 85.6);
+            }
+
+            .cartao-sucesso .frente-carteirinha,
+            .cartao-sucesso .verso-carteirinha {
+                padding: 2mm;
+            }
+
+            .cartao-sucesso .foto-torcedor {
+                flex-basis: 19mm;
+                width: 19mm;
+                height: 25mm;
+            }
+
+            .botoes-sucesso {
+                flex-direction: column;
+            }
+
+            .baixar-pdf,
+            .virar-carteirinha {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+
+        /* FOTO MENOR NA FRENTE */
+        .cartao-sucesso .foto-torcedor {
+            flex: 0 0 20mm;
+            width: 20mm;
+            height: 25mm;
+        }
+
+        /* ORGANIZAÇÃO DO VERSO */
+        .cartao-sucesso .verso-carteirinha {
+            position: absolute;
+        }
+
+        .cartao-sucesso .conteudo-verso {
+            position: absolute;
+            top: 3mm;
+            left: 3mm;
+            right: 3mm;
+            height: 27mm;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 3mm;
+        }
+
+        .cartao-sucesso .area-qr img {
+            width: 25mm;
+            height: 25mm;
+        }
+
+        /* AVISOS NA PARTE INFERIOR */
+        .cartao-sucesso .avisos-verso {
+            position: absolute;
+            left: 3mm;
+            right: 3mm;
+            bottom: 2mm;
+            margin: 0;
+            padding-top: 2mm;
+            border-top: 1px solid #c9a646;
+            text-align: center;
+        }
+
+        .cartao-sucesso .avisos-verso p {
+            margin: 1px 0;
+            font-size: 5.5px;
+            line-height: 1.2;
+        }
+
+        /* AJUSTE PARA CELULAR */
+        @media (max-width: 600px) {
+            .cartao-sucesso .foto-torcedor {
+                flex: 0 0 17mm;
+                width: 17mm;
+                height: 22mm;
+            }
+
+            .cartao-sucesso .avisos-verso p {
+                font-size: 5px;
+            }
+        }
+
+        .cartao-sucesso .cabecalho-carteirinha {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            position: relative;
+        }
+
+        .cartao-sucesso .escudo-cabecalho {
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .cartao-sucesso .linha-divisoria {
+            width: 100%;
+            margin: 3mm 0 3mm 0;
+            border: none;
+            border-top: 1px solid #c9a646;
+        }
+    </style>
+</head>
+
+<script src="{{ url_for('static', filename='bola.js') }}"></script>
+</body>
+
+
+<body>
+
+    <main class="area-sucesso">
+
+        <div class="painel-confirmacao">
+
+            <div class="icone-sucesso">✓</div>
+
+            <h1>CADASTRO CONCLUÍDO!</h1>
+
+            <p class="mensagem-sucesso">
+                Seu registro foi realizado com sucesso no Sistema do Torcedor.
+            </p>
+
+            <div class="nome-cadastrado">
+                {{ torcedor["NOME"] }}
+            </div>
+
+            <div class="codigo-acesso">
+                <span>SEU CÓDIGO DE ACESSO</span>
+
+                <strong id="codigo-torcedor">{{ torcedor["CODIGO"] }}</strong>
+
+                <button type="button" id="copiar-codigo" onclick="copiarCodigo()">
+                    COPIAR CÓDIGO
+                </button>
+            </div>
+
+            {% if chave_recuperacao %}
+
+            <div class="area-chave-recuperacao">
+
+                <h2>SUA CHAVE DE RECUPERAÇÃO</h2>
+
+                <p>
+                    Guarde esta chave. Ela será necessária caso você esqueça
+                    sua senha de acesso ao histórico.
+                </p>
+
+                <strong class="chave-recuperacao" id="chave-recuperacao">
+                    {{ chave_recuperacao }}
+                </strong>
+
+                <button type="button" class="botao-copiar-chave" id="botao-copiar-chave" onclick="copiarChave()">
+
+                    COPIAR CHAVE DE RECUPERAÇÃO
+
+                </button>
+
+                <p class="aviso-chave">
+                    ATENÇÃO: ESTA CHAVE SERÁ EXIBIDA SOMENTE UMA VEZ!
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <h2 class="titulo-carteirinha">
+            SUA CARTEIRINHA DIGITAL
+        </h2>
+        <div class="visualizacao-carteirinha">
+
+            <div class="cartao-sucesso {% if torcedor['ANO DE TORCIDA'] >= 10 %}preta-dourada{% else %}branca-dourada{% endif %}"
+                id="carteirinha">
+
+                <!-- FRENTE -->
+
+                <div class="frente-carteirinha">
+
+                    <div class="cabecalho-carteirinha">
+
+                        <span class="bandeira-brasil">
+                            <span class="losango"></span>
+                            <span class="circulo"></span>
+                        </span>
+
+                        <h2>CARTEIRINHA DO TORCEDOR</h2>
+
+                        {% if torcedor.get("ESCUDO") %}
+                        <img class="escudo-cabecalho" src="{{ torcedor['ESCUDO'] }}"
+                            alt="Escudo do {{ torcedor['TIME'] }}">
+                        {% endif %}
+
+                    </div>
+
+                    <hr class="linha-divisoria">
+
+                    <div class="grupo-informacoes">
+
+                        {% if torcedor.get('FOTO') %}
+                        <div class="foto-torcedor">
+                            <img src="{{ url_for('static', filename=torcedor['FOTO']) }}" alt="Foto do torcedor">
+                        </div>
+                        {% endif %}
+
+                        <div class="lista-informacoes">
+
+                            <p><strong>NOME:</strong> {{ torcedor["NOME"] }}</p>
+
+                            {% if torcedor.get("CPF") %}
+                            <p><strong>CPF:</strong> {{ torcedor["CPF"] }}</p>
+                            {% endif %}
+
+
+                            <div class="linha-time">
+
+                                <p><strong>TIME:</strong> {{ torcedor["TIME"] }}</p>
+
+                            </div>
+
+
+                            <p><strong>DESDE:</strong> {{ torcedor["DESDE"] }}</p>
+
+                            <p><strong>CÓDIGO:</strong> {{ torcedor["CODIGO"] }}</p>
+
+                            <hr class="linha-final">
+
+                        </div>
+
+                        {% if torcedor["ANO DE TORCIDA"] >= 10 and torcedor["NOTA"] >= 8 %}
+                        <div class="selo-destaque">★</div>
+                        {% endif %}
+
+                    </div>
+
+                    <p class="aviso-carteirinha">
+                        Sua paixão pelo futebol fica registrada aqui!
+                    </p>
+
+                </div>
+
+                <!-- VERSO -->
+
+                <div class="verso-carteirinha">
+
+                    <div class="conteudo-verso">
+
+                        <div class="area-qr">
+
+                            <img src="{{ url_for('static', filename=qr_code) }}" alt="QR Code da carteirinha"
+                                class="qr-carteirinha">
+
+                        </div>
+
+                        <div class="dados-verso">
+
+                            <p><strong>ANOS DE TORCIDA:</strong> {{ torcedor["ANO DE TORCIDA"] }}</p>
+
+                            <p><strong>NOTA:</strong> {{ torcedor["NOTA"] }}/10</p>
+
+                            <p><strong>EMISSÃO:</strong> {{ data_emissao }}</p>
+
+                            <p><strong>VALIDADE:</strong> {{ data_validade }}</p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="avisos-verso">
+
+                        <p>DOCUMENTO VÁLIDO EM TODO O TERRITÓRIO NACIONAL.</p>
+                        <p>PARA IDENTIFICAÇÃO NO SISTEMA DO TORCEDOR.</p>
+                        <p>NÃO SUBSTITUI DOCUMENTOS OFICIAIS.</p>
+                        <p>O SELO ESPECIAL É EXCLUSIVO PARA TORCEDORES DE VERDADE.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BOTÕES -->
+
+        <div class="botoes-sucesso">
+
+            <button type="button" class="virar-carteirinha" onclick="virarCarteirinha()" id="botaoVirar">
+
+                ↻ VIRAR CARTEIRINHA
+
+            </button>
+
+            <a href="{{ url_for('baixar_carteirinha', codigo=torcedor['CODIGO']) }}" class="baixar-pdf">
+
+                ↓ BAIXAR CARTEIRINHA EM PDF
+
+            </a>
+
+        </div>
+
+        <p id="instrucao-carteirinha">
+            Você está visualizando a FRENTE da carteirinha.
+        </p>
+
+        <a href="/" class="voltar">VOLTAR AO INÍCIO</a>
+
+    </main>
+
+    <script>
+
+
+        function virarCarteirinha() {
+            const carteirinha = document.getElementById("carteirinha");
+            const botao = document.getElementById("botaoVirar");
+            const instrucao = document.getElementById("instrucao-carteirinha");
+
+            carteirinha.classList.toggle("virada");
+
+            if (carteirinha.classList.contains("virada")) {
+                botao.textContent = "↻ VOLTAR PARA FRENTE";
+                instrucao.textContent = "Você está visualizando o VERSO da carteirinha.";
+            } else {
+                botao.textContent = "↻ VIRAR CARTEIRINHA";
+                instrucao.textContent = "Você está visualizando a FRENTE da carteirinha.";
+            }
+        }
+
+        // COPIAR CÓDIGO DE ACESSO
+
+        function copiarCodigo() {
+            const elemento = document.getElementById("codigo-torcedor");
+            const botao = document.getElementById("copiar-codigo");
+
+            if (!elemento || !botao) {
+                alert("Não foi possível localizar o código.");
+                return;
+            }
+
+            const codigo = elemento.textContent.trim();
+            const campo = document.createElement("textarea");
+
+            campo.value = codigo;
+            campo.style.position = "fixed";
+            campo.style.left = "-9999px";
+
+            document.body.appendChild(campo);
+            campo.focus();
+            campo.select();
+
+            let sucesso = false;
+
+            try {
+                sucesso = document.execCommand("copy");
+            } catch (erro) {
+                sucesso = false;
+            }
+
+            campo.remove();
+
+            if (sucesso) {
+                botao.textContent = "✓ CÓDIGO COPIADO!";
+                botao.classList.add("copiado");
+            } else {
+                alert("Não foi possível copiar. Seu código é: " + codigo);
+            }
+
+            setTimeout(() => {
+                botao.textContent = "COPIAR CÓDIGO";
+                botao.classList.remove("copiado");
+            }, 2500);
+        }
+
+        // COPIAR CHAVE DE RECUPERAÇÃO
+
+        function copiarChave() {
+
+            const elemento = document.getElementById("chave-recuperacao");
+            const botao = document.getElementById("botao-copiar-chave");
+
+            if (!elemento || !botao) {
+                return;
+            }
+
+            const chave = elemento.textContent.trim();
+
+            const campo = document.createElement("textarea");
+
+            campo.value = chave;
+            campo.style.position = "fixed";
+            campo.style.left = "-9999px";
+
+            document.body.appendChild(campo);
+
+            campo.select();
+
+            let sucesso = false;
+
+            try {
+                sucesso = document.execCommand("copy");
+            } catch (erro) {
+                sucesso = false;
+            }
+
+            campo.remove();
+
+            if (sucesso) {
+                botao.textContent = "CHAVE COPIADA!";
+            } else {
+                alert("Não foi possível copiar. Anote sua chave: " + chave);
+            }
+
+            setTimeout(() => {
+                botao.textContent = "COPIAR CHAVE DE RECUPERAÇÃO";
+            }, 2500);
+        }
+
+
+    </script>
+
+</body>
+
+</html>

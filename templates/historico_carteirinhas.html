@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Histórico | Sistema do Torcedor</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body.pagina-historico {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+            box-sizing: border-box;
+            background: radial-gradient(ellipse at center,
+                    #14243a 0%,
+                    #0b1728 65%,
+                    #080f1c 100%);
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .historico-container {
+            width: 100%;
+            max-width: 430px;
+            margin: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .historico-caixa {
+            width: 100%;
+            padding: 42px 38px 30px;
+            box-sizing: border-box;
+            background: linear-gradient(145deg, #142943, #0e1c30);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 20px;
+            box-shadow:
+                0 0 0 1px rgba(212, 175, 55, 0.12),
+                0 0 12px rgba(212, 175, 55, 0.18),
+                0 0 28px rgba(212, 175, 55, 0.15),
+                0 0 50px rgba(212, 175, 55, 0.10),
+                0 18px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        .logo-historico {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            color: #e5c451;
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .subtitulo-historico {
+            color: #d4af37;
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 13px;
+        }
+
+        .historico-caixa h1 {
+            color: #e5bd45;
+            text-align: center;
+            font-size: 23px;
+            font-weight: 900;
+            margin: 0 0 15px;
+        }
+
+        .historico-caixa>p {
+            color: #b8c5d6;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .historico-caixa label {
+            display: block;
+            color: #e0bd4d;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin: 19px 0 10px;
+        }
+
+        .historico-caixa input {
+            width: 100%;
+            height: 54px;
+            padding: 0 15px;
+            box-sizing: border-box;
+            background: #081525;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .historico-caixa input:focus {
+            border-color: #f5d76e;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+        }
+
+        .historico-caixa input::placeholder {
+            color: #738196;
+        }
+
+        .campo-senha {
+            position: relative;
+        }
+
+        .campo-senha input {
+            padding-right: 95px;
+        }
+
+        #botaoMostrar {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            width: auto;
+            height: auto;
+            margin: 0;
+            padding: 8px;
+            background: transparent;
+            border: none;
+            color: #e0bd4d;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .botao-consultar {
+            width: 100%;
+            min-height: 55px;
+            margin-top: 27px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+            background: linear-gradient(110deg, #f5d76e, #d4af37);
+            border: none;
+            border-radius: 10px;
+            color: #101827;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .botao-consultar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.22);
+        }
+
+        .seta-botao {
+            font-size: 23px;
+            font-weight: normal;
+        }
+
+        .erro-historico {
+            padding: 14px;
+            margin: 18px 0;
+            background: rgba(150, 45, 55, 0.18);
+            border: 1px solid #a94d57;
+            border-radius: 9px;
+            color: #ffb8b8;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .recuperar-acesso {
+            margin: 15px 0 20px;
+            text-align: center;
+        }
+
+        .recuperar-acesso a {
+            display: block;
+            padding: 14px;
+            background: transparent;
+            border: 1px solid #d4af37;
+            border-radius: 9px;
+            color: #e5c451;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .recuperar-acesso a:hover {
+            background: rgba(212, 175, 55, 0.12);
+        }
+
+        .divisor-cadastro {
+            height: 1px;
+            margin: 28px 0 22px;
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .voltar-inicio {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 48px;
+            padding: 12px;
+            box-sizing: border-box;
+            background: #29425f;
+            border-radius: 9px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            transition: 0.25s;
+        }
+
+        .voltar-inicio:hover {
+            background: #365779;
+            transform: translateY(-2px);
+        }
+
+        .resultados-historico {
+            margin-top: 32px;
+        }
+
+        .resultados-historico h2 {
+            color: #e5c451;
+            text-align: center;
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .cartao-historico {
+            padding: 20px;
+            margin-bottom: 16px;
+            background: #0b192b;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 12px;
+        }
+
+        .cartao-historico h3 {
+            color: #e5c451;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .cartao-historico p {
+            color: #c3cedb;
+            font-size: 13px;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .cartao-historico strong {
+            color: #fff;
+        }
+
+        .status-historico {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .status-valida {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+
+        .status-vencida {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        .status-indefinido {
+            background: rgba(212, 175, 55, 0.15);
+            color: #e5c451;
+        }
+
+        .link-consulta {
+            display: block;
+            margin-top: 18px;
+            padding: 12px;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            color: #e5c451;
+            text-align: center;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.25s;
+        }
+
+        .link-consulta:hover {
+            background: rgba(212, 175, 55, 0.12);
+        }
+
+        .nenhum-resultado {
+            margin-top: 25px;
+            color: #b8c5d6;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .rodape-historico {
+            margin-top: 22px;
+            color: #66768a;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .historico-caixa {
+                padding: 30px 22px 24px;
+            }
+
+            .historico-caixa h1 {
+                font-size: 24px;
+            }
+
+            .historico-caixa>p {
+                font-size: 13px;
+            }
+        }
+
+        /* FUNDO COM BOLAS DE FUTEBOL ANIMADAS */
+        .fundo-bolas {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bola-animada {
+            position: absolute;
+            bottom: -80px;
+            opacity: 0;
+            font-size: 30px;
+            animation: subirBola linear infinite;
+            filter: hue-rotate(190deg) drop-shadow(0 0 8px rgba(65, 145, 255, 0.25));
+        }
+
+        @keyframes subirBola {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.22;
+            }
+
+            85% {
+                opacity: 0.18;
+            }
+
+            100% {
+                transform: translateY(-115vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+
+        /* PADRÃO VISUAL DA PÁGINA DE RECUPERAÇÃO */
+
+        body.pagina-historico {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+            box-sizing: border-box;
+            background: #0b1728;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .historico-container {
+            width: 100%;
+            max-width: 450px;
+            margin: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .historico-caixa {
+            width: 100%;
+            padding: 32px;
+            background: #12243b;
+            border: 1px solid #d4af37;
+            border-radius: 18px;
+            box-shadow:
+                0 0 0 1px rgba(212, 175, 55, 0.12),
+                0 0 12px rgba(212, 175, 55, 0.18),
+                0 0 28px rgba(212, 175, 55, 0.15),
+                0 0 50px rgba(212, 175, 55, 0.10),
+                0 18px 45px rgba(0, 0, 0, 0.35);
+            box-sizing: border-box;
+        }
+
+        .logo-historico {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            color: #e5c451;
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .subtitulo-historico {
+            color: #d4af37;
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 35px;
+        }
+
+        .historico-caixa h1 {
+            color: #d4af37;
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .historico-caixa>p {
+            color: #b8c5d6;
+            text-align: center;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .historico-caixa label {
+            display: block;
+            margin: 16px 0 7px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #e4eaf2;
+        }
+
+        .historico-caixa input {
+            width: 100%;
+            padding: 13px;
+            height: auto;
+            border: 1px solid #52647a;
+            border-radius: 8px;
+            background: #0b1728;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .historico-caixa input:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.15);
+        }
+
+        .campo-senha input {
+            padding-right: 85px;
+        }
+
+        #botaoMostrar {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            transform: translateY(-50%);
+            padding: 8px;
+            background: transparent;
+            border: none;
+            color: #d4af37;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .botao-consultar {
+            display: block;
+            width: 100%;
+            min-height: 48px;
+            padding: 14px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #d4af37, #f5d76e);
+            color: #111;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: 0.25s;
+        }
+
+        .botao-consultar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(212, 175, 55, 0.25);
+        }
+
+        .seta-botao {
+            font-size: 18px;
+        }
+
+        .divisor-cadastro {
+            height: 1px;
+            margin: 25px 0 22px;
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .voltar-inicio {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 0;
+            border: none;
+            border-radius: 9px;
+            background: #29425f;
+            color: #fff;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            box-sizing: border-box;
+            transition: 0.25s;
+        }
+
+        .voltar-inicio:hover {
+            background: #365779;
+            transform: translateY(-2px);
+        }
+
+        .rodape-historico {
+            margin-top: 22px;
+            color: #66768a;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .erro-historico {
+            padding: 13px;
+            margin: 15px 0;
+            border-radius: 8px;
+            background: #3b2630;
+            color: #ffb8b8;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .historico-caixa {
+                padding: 23px;
+            }
+        }
+
+        /* BOLAS ANIMADAS */
+        .fundo-bolas {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bola-animada {
+            position: absolute;
+            bottom: -80px;
+            opacity: 0;
+            font-size: 30px;
+            animation: subirBola linear infinite;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.15));
+        }
+
+        @keyframes subirBola {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.22;
+            }
+
+            85% {
+                opacity: 0.18;
+            }
+
+            100% {
+                transform: translateY(-115vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* TELA DE CARREGAMENTO DO HISTÓRICO */
+        .carregamento-historico {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: radial-gradient(ellipse at center, #14243a, #0b1728 70%, #080f1c);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .carregamento-historico.ativo {
+            display: flex;
+        }
+
+        .logo-carregamento-historico {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            color: #e5c451;
+            font-size: 29px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            box-shadow: 0 0 22px rgba(212, 175, 55, 0.2);
+        }
+
+        .spinner-historico {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(212, 175, 55, 0.18);
+            border-top-color: #e5c451;
+            border-radius: 50%;
+            animation: girarHistorico 0.8s linear infinite;
+            margin-bottom: 28px;
+        }
+
+        @keyframes girarHistorico {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .carregamento-historico h2 {
+            color: #e5c451;
+            font-size: 19px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .carregamento-historico p {
+            color: #b8c5d6;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body class="pagina-historico">
+
+
+    <div class="fundo-bolas" id="fundoBolas" aria-hidden="true"></div>
+
+    <main class="historico-container">
+
+        <script>
+            function mostrarCarregamentoHistorico(formulario) {
+                if (!formulario.checkValidity()) {
+                    formulario.reportValidity();
+                    return false;
+                }
+
+                // Evita um segundo envio durante a espera
+                if (formulario.dataset.enviando === "1") {
+                    return false;
+                }
+
+                formulario.dataset.enviando = "1";
+
+                const tela = document.getElementById("carregamentoHistorico");
+                const botao = formulario.querySelector('button[type="submit"]');
+
+                tela.classList.add("ativo");
+
+                if (botao) {
+                    botao.disabled = true;
+                    botao.textContent = "AGUARDE...";
+                }
+
+                setTimeout(function () {
+                    formulario.submit();
+                }, 3000);
+
+                return false;
+            }
+        </script>
+
+        <section class="historico-caixa">
+
+            <div class="logo-historico">ST</div>
+
+
+
+            <h1>MEU HISTÓRICO</h1>
+
+            <p>
+                Consulte todas as carteirinhas vinculadas à sua conta.
+            </p>
+
+            {% if erro %}
+            {% set erro_upper = erro|upper %}
+
+            <div class="mensagem-erro">
+                <span>!</span>
+                {% if "1 MINUTO" in erro_upper or "60 SEGUNDOS" in erro_upper or "BLOQUEAD" in erro_upper or "EXCEDEU AS
+                5 TENTATIVAS" in erro_upper %}
+                ACESSO TEMPORARIAMENTE BLOQUEADO. AGUARDE 1 MINUTO PARA TENTAR NOVAMENTE.
+                {% elif "CPF OU SENHA INCORRETOS" in erro_upper %}
+                CPF OU SENHA INCORRETOS. VERIFIQUE OS DADOS E TENTE NOVAMENTE.
+                {% else %}
+                {{ erro }}
+                {% endif %}
+            </div>
+
+            {% if "1 MINUTO" in erro_upper or "60 SEGUNDOS" in erro_upper or "BLOQUEAD" in erro_upper or "EXCEDEU AS 5
+            TENTATIVAS" in erro_upper %}
+            <div class="recuperar-acesso">
+                <a href="{{ url_for('recuperar_senha') }}">
+                    RECUPERAR ACESSO PELA CHAVE DE RECUPERAÇÃO →
+                </a>
+            </div>
+            {% endif %}
+            {% endif %}
+
+
+            <form method="POST" onsubmit="return mostrarCarregamentoHistorico(this)">
+
+                <label for="cpf">CPF</label>
+
+                <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric"
+                    oninput="formatarCPF(this)" required>
+
+                <label for="senha">SENHA DA SUA CONTA</label>
+
+                <div class="campo-senha">
+
+                    <input type="password" id="senha" name="senha" minlength="5" placeholder="Digite sua senha"
+                        autocomplete="current-password" required>
+
+                    <button type="button" id="botaoMostrar" onclick="alternarSenha()">
+                        MOSTRAR
+                    </button>
+
+                </div>
+
+                <button type="submit" class="botao-consultar">
+                    CONSULTAR MEU HISTÓRICO
+                    <span class="seta-botao">→</span>
+                </button>
+
+            </form>
+
+
+            {% if buscou and carteirinhas %}
+
+            <div class="resultados-historico">
+
+                <h2>CARTEIRINHAS ENCONTRADAS</h2>
+
+                {% for carteira in carteirinhas %}
+
+                <div class="cartao-historico">
+
+                    <h3>CARTEIRINHA {{ loop.index }}</h3>
+
+                    <p>
+                        <strong>Nome:</strong>
+                        {{ carteira.NOME }}
+                    </p>
+
+                    <p>
+                        <strong>Time:</strong>
+                        {{ carteira.TIME }}
+                    </p>
+
+                    <p>
+                        <strong>Código:</strong>
+                        {{ carteira.CODIGO }}
+                    </p>
+
+                    <p>
+                        <strong>Emissão:</strong>
+                        {{ carteira["DATA EMISSAO"] }}
+                    </p>
+
+                    <p>
+                        <strong>Validade:</strong>
+                        {{ carteira["DATA VALIDADE"] }}
+                    </p>
+
+                    <span class="status-historico
+                        {% if carteira.STATUS == 'VÁLIDA' %}
+                            status-valida
+                        {% elif carteira.STATUS == 'VENCIDA' %}
+                            status-vencida
+                        {% else %}
+                            status-indefinido
+                        {% endif %}">
+                        {{ carteira.STATUS }}
+                    </span>
+
+                    <a class="link-consulta" href="{{ url_for('consultar_carteirinha', codigo=carteira.CODIGO) }}"
+                        target="_blank">
+                        CONSULTAR CARTEIRINHA →
+                    </a>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% elif buscou and not erro %}
+
+            <p class="nenhum-resultado">
+                Nenhuma carteirinha foi encontrada.
+            </p>
+
+            {% endif %}
+
+            <div class="divisor-cadastro"></div>
+
+            <a href="{{ url_for('inicio') }}" class="voltar-inicio">
+                ← VOLTAR AO MENU INICIAL
+            </a>
+
+        </section>
+
+        <div class="rodape-historico">
+            PAIXÃO, HISTÓRIA E TRADIÇÃO EM UM SÓ LUGAR.
+        </div>
+
+    </main>
+
+    <!-- TELA DE CARREGAMENTO -->
+    <div class="carregamento-historico" id="carregamentoHistorico">
+
+        <div class="logo-carregamento-historico">ST</div>
+
+        <div class="spinner-historico"></div>
+
+        <h2>CONSULTANDO SEU HISTÓRICO...</h2>
+
+        <p>VERIFICANDO SEUS DADOS. AGUARDE!</p>
+
+    </div>
+
+    <script>
+        function formatarCPF(campo) {
+            let cpf = campo.value.replace(/\D/g, "").slice(0, 11);
+
+            cpf = cpf.replace(/(\d{3})(\d)/, "$1.$2");
+            cpf = cpf.replace(/(\d{3})(\d)/, "$1.$2");
+            cpf = cpf.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+            campo.value = cpf;
+        }
+
+        function alternarSenha() {
+            const campo = document.getElementById("senha");
+            const botao = document.getElementById("botaoMostrar");
+
+            const mostrar = campo.type === "password";
+
+            campo.type = mostrar ? "text" : "password";
+            botao.textContent = mostrar ? "OCULTAR" : "MOSTRAR";
+        }
+
+        const fundoBolas = document.getElementById("fundoBolas");
+
+        for (let i = 0; i < 22; i++) {
+            const bola = document.createElement("span");
+
+            bola.className = "bola-animada";
+            bola.textContent = "⚽";
+
+            bola.style.left = Math.random() * 100 + "%";
+            bola.style.fontSize = (18 + Math.random() * 25) + "px";
+            bola.style.animationDuration = (10 + Math.random() * 15) + "s";
+            bola.style.animationDelay = (-Math.random() * 20) + "s";
+
+            fundoBolas.appendChild(bola);
+        }
+    </script>
+
+    <script src="{{ url_for('static', filename='bola.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,6536 @@
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0b1728;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+h1 {
+    color: #ffffff;
+    text-align: center;
+    margin: 45px 0 25px;
+    font-size: 32px;
+}
+
+main>p {
+    color: #b8c5d6;
+    text-align: center;
+    font-size: 16px;
+    margin: 15px 0 25px;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ========================================
+   CARTÕES E ÁREAS DE CONTEÚDO
+======================================== */
+
+.card,
+.cartao,
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+}
+
+.formulario {
+    width: 420px;
+    max-width: 92%;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #14243a;
+    border: 1px solid #263c59;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.formulario h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.formulario label {
+    display: block;
+    margin: 14px 0 7px;
+    color: #dce5f0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.formulario input,
+.formulario select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #405875;
+    border-radius: 7px;
+    background-color: #0b1728;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+    border-color: #d4af37;
+}
+
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+button,
+.botao,
+.botao-cadastrar {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-cadastrar {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    background-color: #22c55e;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.botao-cadastrar:hover {
+    background-color: #16a34a;
+    transform: scale(1.02);
+}
+
+.voltar,
+.voltar-inicio {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background-color: #263c59;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.voltar:hover,
+.voltar-inicio:hover {
+    background-color: #344f70;
+}
+
+.formulario+.voltar {
+    width: 220px;
+    margin: 25px auto;
+}
+
+
+/* ========================================
+   ANIMAÇÃO DE CARREGAMENTO
+======================================== */
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 5px solid #ffffff;
+    border-top: 5px solid #d4af37;
+    border-radius: 50%;
+    animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ========================================
+   CARTEIRINHA - PADRÃO ID-1
+======================================== */
+
+.carteirinha {
+    width: 85.60mm;
+    height: 53.98mm;
+    max-width: 95vw;
+    aspect-ratio: 85.60 / 53.98;
+    margin: 35px auto;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    border-radius: 3mm;
+    overflow: hidden;
+    box-sizing: border-box;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.frente-carteirinha,
+.verso-carteirinha {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    flex: 0 0 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 3mm;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ========================================
+   VERSÃO BRANCA E DOURADA
+======================================== */
+
+.carteirinha.branca-dourada {
+    background: linear-gradient(135deg,
+            #ffffff,
+            #dedede,
+            #ffffff);
+    border: 1mm solid #b9b9b9;
+}
+
+.branca-dourada .frente-carteirinha,
+.branca-dourada .verso-carteirinha {
+    background:
+        repeating-linear-gradient(135deg,
+            rgba(0, 0, 0, 0.018) 0px,
+            rgba(0, 0, 0, 0.018) 1px,
+            transparent 1px,
+            transparent 5px),
+        linear-gradient(120deg, #ffffff, #eeeeee, #ffffff);
+    color: #171717;
+    border: 0.5mm solid #b9b9b9;
+}
+
+.branca-dourada strong {
+    color: #98751e;
+}
+
+
+/* ========================================
+   VERSÃO PRETA E DOURADA
+======================================== */
+
+.carteirinha.preta-dourada {
+    background: linear-gradient(135deg,
+            #080808,
+            #292929,
+            #080808);
+    border: 1mm solid #c9a646;
+}
+
+.preta-dourada .frente-carteirinha,
+.preta-dourada .verso-carteirinha {
+    background:
+        repeating-linear-gradient(135deg,
+            rgba(255, 255, 255, 0.025) 0px,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px,
+            transparent 5px),
+        linear-gradient(120deg, #171717, #292929, #111111);
+    color: #ffffff;
+    border: 0.5mm solid #c9a646;
+}
+
+.preta-dourada strong {
+    color: #e2c36b;
+}
+
+
+/* ========================================
+   CABEÇALHO E BANDEIRA
+======================================== */
+
+.cabecalho-carteirinha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.cabecalho-carteirinha h2 {
+    flex: 1;
+    margin: 2mm 0;
+    text-align: center;
+    font-size: 11pt;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.bandeira-brasil {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 34px;
+    height: 23px;
+    background: #009b3a;
+    border: 1px solid #c9a646;
+}
+
+.losango {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #ffdf00;
+    top: 3px;
+    left: 8px;
+    transform: rotate(45deg);
+}
+
+.circulo {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #002776;
+    border-radius: 50%;
+    top: 7px;
+    left: 12px;
+}
+
+
+/* ========================================
+   LINHAS DOURADAS
+======================================== */
+
+.frente-carteirinha hr,
+.verso-carteirinha hr,
+.linha-final {
+    width: 100%;
+    height: 0.5mm;
+    border: none;
+    background: linear-gradient(90deg,
+            #a47b20,
+            #f5d77a,
+            #a47b20);
+    margin: 2mm 0;
+}
+
+
+/* ========================================
+   INFORMAÇÕES DA FRENTE - ID-1
+======================================== */
+
+.grupo-informacoes {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    width: 100%;
+    height: 34mm;
+    margin-top: 2mm;
+}
+
+.foto-torcedor {
+    position: relative;
+    flex: 0 0 21mm;
+    width: 21mm;
+    height: 27mm;
+    overflow: hidden;
+    border: 0.7mm solid #d4af37;
+    border-radius: 1.5mm;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.foto-torcedor img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lista-informacoes {
+    flex: 1;
+    min-width: 0;
+}
+
+.lista-informacoes p,
+.frente-carteirinha p {
+    font-size: 5.5pt;
+    line-height: 1.3;
+    margin: 1.2mm 0;
+    overflow-wrap: anywhere;
+}
+
+.lista-informacoes p {
+    text-align: left;
+}
+
+/* ========================================
+   SELO COM ESTRELA
+======================================== */
+
+.selo-destaque {
+    position: absolute;
+    right: 4mm;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16mm;
+    height: 16mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.2mm double #d4af37;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+            #292929,
+            #050505);
+    color: #e5c15b;
+    font-size: 20pt;
+    font-weight: 900;
+    box-shadow: 0 0 3px #d4af37;
+}
+
+
+/* ========================================
+   FRASE NA FRENTE
+======================================== */
+
+.frente-carteirinha {
+    padding-bottom: 10mm;
+}
+
+.aviso-carteirinha {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0 !important;
+    padding: 2mm 1mm;
+    background: linear-gradient(90deg,
+            #080808,
+            #292929,
+            #080808);
+    color: #ffffff !important;
+    border-top: 0.7mm solid #c9a646;
+    font-size: 7pt !important;
+    font-weight: bold;
+    font-style: italic;
+    text-align: center !important;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   VERSO - PADRÃO ID-1
+======================================== */
+
+.conteudo-verso {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    margin-top: 5mm;
+}
+
+.area-qr {
+    flex: 0 0 23mm;
+    padding-right: 2mm;
+    border-right: 0.6mm solid #c9a646;
+    box-sizing: border-box;
+}
+
+.qr-carteirinha {
+    display: block;
+    width: 20mm;
+    height: 20mm;
+    padding: 1mm;
+    background: #ffffff;
+    border: 0.8mm solid #c9a646;
+    border-radius: 1.5mm;
+    box-sizing: border-box;
+}
+
+.dados-verso {
+    flex: 1;
+    min-width: 0;
+    padding-left: 1mm;
+    text-align: left;
+}
+
+.dados-verso p {
+    font-size: 5.5pt;
+    line-height: 1.4;
+    margin: 1.5mm 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   AVISOS LEGAIS DO VERSO
+======================================== */
+
+.avisos-verso {
+    position: absolute;
+    bottom: 2mm;
+    left: 3mm;
+    right: 3mm;
+    padding-top: 1.5mm;
+    border-top: 0.5mm solid #c9a646;
+}
+
+.avisos-verso p {
+    font-size: 3.8pt;
+    line-height: 1.3;
+    margin: 0.5mm 0;
+    text-align: center;
+    font-weight: normal;
+}
+
+.preta-dourada .avisos-verso p {
+    color: #ffffff;
+}
+
+.branca-dourada .avisos-verso p {
+    color: #222222;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 25px;
+        margin-top: 25px;
+    }
+
+    .formulario {
+        width: 92%;
+        padding: 25px 20px;
+    }
+
+    .formulario h2 {
+        font-size: 20px;
+    }
+
+    .formulario label {
+        font-size: 13px;
+    }
+
+    .formulario input {
+        font-size: 15px;
+    }
+
+    .carteirinha {
+        max-width: 95vw;
+    }
+}
+
+
+/* ========================================
+   MENU INICIAL - BANNER TEMÁTICO
+======================================== */
+
+.banner-principal {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+
+    background:
+        linear-gradient(rgba(3, 12, 24, 0.65), rgba(3, 12, 24, 0.88)),
+        url("https://images.unsplash.com/photo-1522778119026-d647f0596c20") center 45% / cover no-repeat;
+
+    border-bottom: 3px solid #d4af37;
+}
+
+.conteudo-banner {
+    max-width: 850px;
+}
+
+.conteudo-banner h1 {
+    font-size: 42px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-shadow: 0 3px 12px #000000;
+}
+
+.conteudo-banner p {
+    color: #e1e7ef;
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+.botoes-banner {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.botao-banner {
+    padding: 14px 24px;
+    background: #d4af37;
+    color: #111111;
+    border: 1px solid #f5d77a;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-banner:hover {
+    background: #f0cf65;
+    transform: translateY(-3px);
+}
+
+.botao-secundario {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #d4af37;
+}
+
+.botao-secundario:hover {
+    background: #d4af37;
+    color: #111111;
+}
+
+
+/* ========================================
+   APRESENTAÇÃO DO MENU
+======================================== */
+
+.apresentacao-menu {
+    text-align: center;
+    padding: 45px 20px 20px;
+}
+
+.apresentacao-menu h2 {
+    color: #d4af37;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.apresentacao-menu p {
+    color: #c5d0df;
+}
+
+
+/* ========================================
+   CARTÕES DE ACESSO
+======================================== */
+
+.opcoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+}
+
+.opcoes .card {
+    display: block;
+    width: 300px;
+    padding: 28px;
+    background: #14243a;
+    border: 1px solid #344b68;
+    border-radius: 12px;
+    color: #ffffff;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.opcoes .card:hover {
+    transform: translateY(-5px);
+    border-color: #d4af37;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.opcoes .card h3 {
+    color: #d4af37;
+    margin-bottom: 12px;
+}
+
+.opcoes .card p {
+    color: #c5d0df;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   SEÇÃO DE ESTÁDIOS
+======================================== */
+
+.secao-estadios {
+    max-width: 1150px;
+    margin: 55px auto;
+    padding: 30px 20px;
+}
+
+.titulo-estadios {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.titulo-estadios h2 {
+    color: #d4af37;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.titulo-estadios p {
+    color: #c5d0df;
+}
+
+
+/* ========================================
+   CARROSSEL
+======================================== */
+
+.carrossel-estadios {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.lista-estadios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    flex: 1;
+    min-width: 0;
+}
+
+.cartao-estadio {
+    overflow: hidden;
+    background: #14243a;
+    border: 1px solid #344b68;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cartao-estadio:hover {
+    transform: translateY(-5px);
+    border-color: #d4af37;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.cartao-estadio img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.info-cartao-estadio {
+    padding: 17px;
+}
+
+.info-cartao-estadio h3 {
+    color: #d4af37;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.info-cartao-estadio p {
+    color: #c5d0df;
+    font-size: 13px;
+}
+
+.seta-estadio {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+    background: #14243a;
+    color: #d4af37;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.seta-estadio:hover {
+    background: #d4af37;
+    color: #111111;
+}
+
+.indicadores-estadios {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 25px;
+}
+
+.indicador-estadio {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #52647b;
+    cursor: pointer;
+}
+
+.indicador-estadio.ativo {
+    background: #d4af37;
+    transform: scale(1.3);
+}
+
+
+/* ========================================
+   JANELA DE DETALHES
+======================================== */
+
+.modal-estadio {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.85);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-estadio.ativo {
+    display: flex;
+}
+
+.conteudo-modal-estadio {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    background: #14243a;
+    border: 1px solid #d4af37;
+    border-radius: 14px;
+}
+
+.fechar-modal-estadio {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+#detalhes-estadio h2 {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+#detalhes-estadio p {
+    color: #d5deea;
+    line-height: 1.7;
+    margin: 10px 0;
+}
+
+.galeria-estadio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.galeria-estadio img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+/* ========================================
+   MENU - CELULAR
+======================================== */
+
+@media (max-width: 750px) {
+    .banner-principal {
+        min-height: 370px;
+    }
+
+    .conteudo-banner h1 {
+        font-size: 29px;
+    }
+
+    .lista-estadios {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao-estadio:not(:first-child) {
+        display: none;
+    }
+
+    .cartao-estadio img {
+        height: 220px;
+    }
+
+    .carrossel-estadios {
+        gap: 8px;
+    }
+
+    .seta-estadio {
+        width: 35px;
+        height: 35px;
+    }
+
+    .conteudo-modal-estadio {
+        padding: 25px 18px;
+    }
+
+    .galeria-estadio {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* GALERIA DE FOTOGRAFIAS DOS ESTÁDIOS */
+
+.galeria-estadio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0 30px;
+}
+
+.item-galeria-estadio {
+    min-width: 0;
+    overflow: hidden;
+    background: #14243a;
+    border: 1px solid #34465e;
+    border-radius: 10px;
+}
+
+.item-galeria-estadio img {
+    width: 100%;
+    height: 220px;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.item-galeria-estadio:hover img {
+    transform: scale(1.04);
+}
+
+.item-galeria-estadio small {
+    display: block;
+    padding: 9px;
+    color: #cbd5e1;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#detalhes-estadio {
+    width: 100%;
+}
+
+#detalhes-estadio>h2 {
+    color: #e4b936;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+#detalhes-estadio>h3 {
+    color: #e4b936;
+    font-size: 19px;
+    margin: 25px 0 12px;
+}
+
+.local-estadio {
+    color: #cbd5e1;
+    margin-bottom: 20px;
+}
+
+.texto-detalhes-estadio {
+    background: #13243a;
+    border: 1px solid #30445e;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 18px 0;
+}
+
+.texto-detalhes-estadio h3 {
+    color: #e4b936;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.texto-detalhes-estadio p {
+    color: #e2e8f0;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.texto-detalhes-estadio a {
+    display: inline-block;
+    color: #e4b936;
+    font-weight: bold;
+    margin-top: 15px;
+    text-decoration: none;
+}
+
+.texto-detalhes-estadio a:hover {
+    text-decoration: underline;
+}
+
+.mensagem-carregamento {
+    color: #e4b936;
+    padding: 25px 0;
+}
+
+@media (max-width: 650px) {
+    .galeria-estadio {
+        grid-template-columns: 1fr;
+    }
+
+    .item-galeria-estadio img {
+        height: 200px;
+    }
+
+    #detalhes-estadio>h2 {
+        font-size: 23px;
+    }
+
+    .texto-detalhes-estadio {
+        padding: 15px;
+    }
+}
+
+
+/* AJUSTE VISUAL DOS CARDS DOS ESTÁDIOS */
+
+.cartao-estadio {
+    overflow: hidden;
+    background: #14243a;
+    border: 1px solid #34465e;
+    border-radius: 12px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.cartao-estadio:hover {
+    transform: translateY(-5px);
+    border-color: #e4b936;
+}
+
+.cartao-estadio>img {
+    display: block;
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+}
+
+.cartao-estadio .informacoes-estadio {
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.cartao-estadio .informacoes-estadio h3 {
+    color: #e4b936;
+    font-size: 19px;
+    margin: 0;
+}
+
+.cartao-estadio .informacoes-estadio p {
+    color: #e2e8f0;
+    font-size: 14px;
+    margin: 0;
+}
+
+.cartao-estadio .informacoes-estadio span {
+    color: #aebed0;
+    font-size: 12px;
+}
+
+.cartao-estadio .botao-detalhes {
+    background: #e4b936;
+    color: #0b1728;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.cartao-estadio .botao-detalhes:hover {
+    background: #f5d36b;
+}
+
+.item-galeria-estadio small {
+    color: #cbd5e1;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+    .cartao-estadio>img {
+        height: 180px;
+    }
+
+    .cartao-estadio .informacoes-estadio {
+        padding: 13px;
+    }
+}
+
+/* GALERIA DE IMAGENS DOS ESTÁDIOS */
+
+.galeria-estadio {
+    margin-top: 30px;
+}
+
+.galeria-estadio h3 {
+    color: #e4b936;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.grade-imagens-estadio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.imagem-galeria-estadio {
+    overflow: hidden;
+    background: #13243a;
+    border: 1px solid rgba(228, 185, 54, 0.25);
+    border-radius: 12px;
+}
+
+.imagem-galeria-estadio img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.imagem-galeria-estadio:hover img {
+    transform: scale(1.04);
+}
+
+.imagem-galeria-estadio figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 13px;
+}
+
+.imagem-galeria-estadio figcaption strong {
+    color: #e4b936;
+    font-size: 15px;
+}
+
+.imagem-galeria-estadio figcaption span {
+    color: #ffffff;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.imagem-galeria-estadio figcaption small {
+    color: #aab7c8;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+    .grade-imagens-estadio {
+        grid-template-columns: 1fr;
+    }
+
+    .imagem-galeria-estadio img {
+        height: 210px;
+    }
+}
+
+/* ÁREA DOS ESTÁDIOS */
+#lista-estadios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding: 25px 5%;
+}
+
+/* CARTÃO */
+.card-estadio {
+    overflow: hidden;
+    background: #13243a;
+    border: 1px solid rgba(228, 185, 54, 0.25);
+    border-radius: 14px;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.card-estadio:hover {
+    transform: translateY(-5px);
+    border-color: #e4b936;
+}
+
+/* IMAGEM DO CARTÃO */
+.imagem-card-estadio {
+    width: 100%;
+    height: 220px;
+    background: #091525;
+    overflow: hidden;
+}
+
+.imagem-card-estadio img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.imagem-carregando,
+.imagem-indisponivel {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aab7c8;
+    font-size: 14px;
+}
+
+/* INFORMAÇÕES */
+.conteudo-card-estadio {
+    padding: 20px;
+}
+
+.regiao-estadio {
+    display: inline-block;
+    color: #e4b936;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.conteudo-card-estadio h3 {
+    color: white;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.cidade-estadio,
+.ano-estadio {
+    color: #b8c5d6;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* BOTÃO */
+.botao-detalhes-estadio {
+    margin-top: 12px;
+    padding: 11px 18px;
+    background: #e4b936;
+    color: #0b1728;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-detalhes-estadio:hover {
+    background: #f5d66b;
+}
+
+/* FILTROS */
+#indicadores-estadios {
+    color: #aab7c8;
+    text-align: center;
+    margin: 20px;
+}
+
+@media (max-width: 900px) {
+    #lista-estadios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    #lista-estadios {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* CARROSSEL DE ESTÁDIOS */
+#lista-estadios {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 22px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 15px 5px 25px;
+}
+
+#lista-estadios .card-estadio {
+    flex: 0 0 300px;
+    width: 300px;
+    scroll-snap-align: start;
+}
+
+/* BARRA DE ROLAGEM */
+#lista-estadios::-webkit-scrollbar {
+    height: 8px;
+}
+
+#lista-estadios::-webkit-scrollbar-thumb {
+    background: #e4b936;
+    border-radius: 10px;
+}
+
+#lista-estadios::-webkit-scrollbar-track {
+    background: #17263a;
+    border-radius: 10px;
+}
+
+
+/* CARROSSEL RESPONSIVO */
+
+#lista-estadios .card-estadio {
+    flex: 0 0 calc((100% - 44px) / 3);
+    width: auto;
+}
+
+@media (max-width: 900px) {
+    #lista-estadios .card-estadio {
+        flex: 0 0 calc((100% - 22px) / 2);
+    }
+}
+
+@media (max-width: 600px) {
+    #lista-estadios .card-estadio {
+        flex: 0 0 85%;
+    }
+}
+
+
+/* EFEITO HOVER DOS ESTÁDIOS */
+
+#lista-estadios .card-estadio {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    border: 1px solid rgba(228, 185, 54, 0.2);
+}
+
+#lista-estadios .card-estadio:hover {
+    transform: translateY(-7px);
+    border-color: #e4b936;
+    box-shadow: 0 12px 30px rgba(228, 185, 54, 0.2);
+}
+
+#lista-estadios .card-estadio img {
+    transition: transform 0.4s ease;
+}
+
+#lista-estadios .card-estadio:hover img {
+    transform: scale(1.05);
+}
+
+
+/* PROGRESSO DO CARROSSEL */
+
+.progresso-carrossel-estadios {
+    width: 100%;
+    height: 5px;
+    background: #17263a;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progresso-carrossel-estadios span {
+    display: block;
+    width: 0%;
+    height: 100%;
+    background: #e4b936;
+    border-radius: 10px;
+    transition: width 0.2s ease;
+}
+
+.card-estadio {
+    cursor: pointer;
+}
+
+.botao-detalhes-estadio {
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ===============================
+   NOVO VISUAL DOS DETALHES
+================================ */
+
+.hero-detalhes-estadio {
+    min-height: 360px;
+    display: flex;
+    align-items: flex-end;
+    padding: 35px;
+    background-color: #101827;
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.hero-conteudo-estadio {
+    width: 100%;
+    color: #fff;
+}
+
+.hero-conteudo-estadio h2 {
+    font-size: 36px;
+    margin: 12px 0;
+    color: #fff;
+}
+
+.hero-conteudo-estadio p {
+    font-size: 17px;
+    color: #ddd;
+}
+
+.hero-inauguracao-estadio {
+    display: inline-block;
+    margin-top: 15px;
+    color: #d4af37;
+    font-weight: bold;
+}
+
+.ficha-tecnica-estadio {
+    margin: 30px 0;
+}
+
+.titulo-secao-estadio {
+    margin-bottom: 18px;
+}
+
+.titulo-secao-estadio>span {
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.titulo-secao-estadio h3 {
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+.grade-ficha-estadio {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.item-ficha-estadio {
+    padding: 17px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.item-ficha-estadio span {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.item-ficha-estadio strong {
+    color: #d4af37;
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+
+    .hero-detalhes-estadio {
+        min-height: 280px;
+        padding: 20px;
+    }
+
+    .hero-conteudo-estadio h2 {
+        font-size: 26px;
+    }
+
+    .grade-ficha-estadio {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   GALERIA DE ESTÁDIOS - NOVO VISUAL
+===================================== */
+
+#lista-estadios .card-estadio {
+    position: relative;
+    flex: 0 0 calc((100% - 44px) / 3);
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #101827;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    scroll-snap-align: start;
+}
+
+#lista-estadios .card-estadio:hover {
+    transform: translateY(-7px);
+    border-color: #d4af37;
+}
+
+.imagem-card-estadio {
+    position: relative;
+    width: 100%;
+    height: 235px;
+    overflow: hidden;
+    background: #182235;
+}
+
+.imagem-card-estadio img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.card-estadio:hover .imagem-card-estadio img {
+    transform: scale(1.08);
+}
+
+.imagem-card-estadio::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+    pointer-events: none;
+}
+
+.imagem-carregando,
+.imagem-indisponivel {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d4af37;
+    font-size: 14px;
+}
+
+.conteudo-card-estadio {
+    padding: 20px;
+}
+
+.conteudo-card-estadio .regiao-estadio {
+    display: inline-block;
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.conteudo-card-estadio h3 {
+    color: #fff;
+    font-size: 21px;
+    line-height: 1.3;
+    margin-bottom: 9px;
+}
+
+.cidade-estadio {
+    color: #c2c8d2;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.ano-estadio {
+    color: #d4af37;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.botao-detalhes-estadio {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    background: transparent;
+    color: #d4af37;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.botao-detalhes-estadio:hover {
+    background: #d4af37;
+    color: #101827;
+}
+
+@media (max-width: 900px) {
+    #lista-estadios .card-estadio {
+        flex: 0 0 calc((100% - 22px) / 2);
+    }
+}
+
+@media (max-width: 600px) {
+    #lista-estadios .card-estadio {
+        flex: 0 0 85%;
+    }
+
+    .imagem-card-estadio {
+        height: 210px;
+    }
+}
+
+
+/* =========================================
+   SEÇÃO DE APRESENTAÇÃO DOS ESTÁDIOS
+========================================= */
+
+.secao-estadios {
+    position: relative;
+    padding: 65px 25px;
+    overflow: hidden;
+}
+
+.secao-estadios::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle,
+            rgba(212, 175, 55, 0.09),
+            transparent 70%);
+    pointer-events: none;
+}
+
+.secao-estadios>* {
+    position: relative;
+}
+
+.cabecalho-estadios {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 38px;
+}
+
+.cabecalho-estadios .subtitulo-estadios {
+    color: #d4af37;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.cabecalho-estadios h2 {
+    color: #fff;
+    font-size: clamp(28px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.cabecalho-estadios h2 span {
+    color: #d4af37;
+}
+
+.cabecalho-estadios p {
+    color: #aeb6c4;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   FILTROS POR REGIÃO
+========================================= */
+
+.filtros-estadios {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1050px;
+    margin: 0 auto 30px;
+}
+
+.filtros-estadios button {
+    padding: 12px 21px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #d8dce4;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.filtros-estadios button:hover {
+    border-color: #d4af37;
+    color: #d4af37;
+    background: rgba(212, 175, 55, 0.08);
+    transform: translateY(-2px);
+}
+
+.filtros-estadios button.ativo {
+    color: #101827;
+    background: linear-gradient(135deg, #f1d779, #c49a28);
+    border-color: #d4af37;
+    box-shadow: 0 5px 18px rgba(212, 175, 55, 0.2);
+}
+
+/* =========================================
+   CONTADOR DE ESTÁDIOS
+========================================= */
+
+#indicadores-estadios {
+    text-align: center;
+    color: #aeb6c4;
+    font-size: 13px;
+    margin: 18px 0 25px;
+}
+
+@media (max-width: 600px) {
+
+    .secao-estadios {
+        padding: 45px 15px;
+    }
+
+    .cabecalho-estadios p {
+        font-size: 14px;
+    }
+
+    .filtros-estadios {
+        gap: 9px;
+    }
+
+    .filtros-estadios button {
+        padding: 10px 15px;
+        font-size: 11px;
+    }
+}
+
+
+/* ==========================================
+   IDENTIDADE VISUAL - ESTÁDIOS
+========================================== */
+
+.secao-estadios {
+    position: relative;
+    padding: 85px 30px;
+    background:
+        radial-gradient(ellipse at 50% 0%,
+            rgba(212, 175, 55, 0.10),
+            transparent 55%),
+        #080d17;
+    overflow: hidden;
+}
+
+.titulo-estadios {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 38px;
+}
+
+.etiqueta-estadios {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.linha-dourada {
+    width: 35px;
+    height: 1px;
+    background: #d4af37;
+}
+
+.titulo-estadios h2 {
+    color: #fff;
+    font-size: clamp(29px, 4vw, 46px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 1px;
+}
+
+.titulo-estadios h2 span {
+    display: block;
+    color: #d4af37;
+}
+
+.titulo-estadios p {
+    max-width: 650px;
+    margin: 19px auto 0;
+    color: #aeb6c4;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* FILTROS */
+
+.filtros-estadios {
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.filtro-estadio {
+    padding: 12px 19px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #c5cbd5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filtro-estadio:hover {
+    color: #d4af37;
+    border-color: #d4af37;
+    background: rgba(212, 175, 55, 0.08);
+    transform: translateY(-3px);
+}
+
+.filtro-estadio.ativo {
+    background: linear-gradient(135deg, #f1d779, #c49a28);
+    border-color: #e4c45c;
+    color: #101827;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+}
+
+/* CONTADOR */
+
+.indicadores-estadios {
+    text-align: center;
+    color: #8993a3;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 20px 0 25px;
+}
+
+/* CARROSSEL */
+
+.carrossel-estadios {
+    position: relative;
+    max-width: 1450px;
+    margin: auto;
+}
+
+/* PROGRESSO */
+
+.progresso-carrossel-estadios {
+    max-width: 400px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin: 30px auto 0;
+    overflow: hidden;
+}
+
+.progresso-carrossel-estadios span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: #d4af37;
+    border-radius: 10px;
+    transition: width 0.2s ease;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .secao-estadios {
+        padding: 60px 15px;
+    }
+
+    .etiqueta-estadios {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .titulo-estadios p {
+        font-size: 13px;
+    }
+
+    .filtros-estadios {
+        gap: 8px;
+    }
+
+    .filtro-estadio {
+        padding: 10px 13px;
+        font-size: 10px;
+    }
+}
+
+
+/* ==========================================
+   TELA MODERNA DE ACESSO
+========================================== */
+
+.pagina-acesso {
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px 18px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 50% 15%,
+            rgba(212, 175, 55, 0.12), transparent 35%),
+        linear-gradient(135deg, #080d17, #101c2e 55%, #080d17);
+    font-family: Arial, sans-serif;
+}
+
+.pagina-acesso * {
+    box-sizing: border-box;
+}
+
+.acesso-container {
+    width: 100%;
+    max-width: 490px;
+    margin: auto;
+    text-align: center;
+}
+
+.acesso-identidade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 25px;
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.acesso-linha-dourada {
+    width: 35px;
+    height: 1px;
+    background: #d4af37;
+}
+
+.caixa-acesso {
+    position: relative;
+    padding: 42px 38px 30px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #152943, #0d192b);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.caixa-acesso::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+    background: linear-gradient(90deg,
+            transparent,
+            #d4af37,
+            transparent);
+}
+
+.icone-acesso {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #d4af37;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.08);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.12);
+}
+
+.icone-acesso span {
+    color: #e5c45b;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.subtitulo-acesso {
+    color: #d4af37;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.cabecalho-acesso h1 {
+    margin: 12px 0;
+    color: #fff;
+    font-size: 27px;
+    line-height: 1.3;
+}
+
+.cabecalho-acesso h1 span {
+    color: #d4af37;
+}
+
+.cabecalho-acesso p {
+    color: #aeb9c9;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.campo-acesso {
+    text-align: left;
+    margin-bottom: 23px;
+}
+
+.campo-acesso label {
+    display: block;
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 11px;
+}
+
+.campo-acesso input {
+    width: 100%;
+    height: 58px;
+    padding: 12px 18px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 9px;
+    outline: none;
+    background: rgba(4, 12, 23, 0.65);
+    color: #fff;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 9px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.campo-acesso input:focus {
+    border-color: #e5c45b;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+.campo-acesso input::placeholder {
+    color: #66758a;
+    letter-spacing: 9px;
+}
+
+.campo-acesso small {
+    display: block;
+    margin-top: 10px;
+    color: #8290a4;
+    font-size: 11px;
+}
+
+.botao-acessar {
+    width: 100%;
+    min-height: 55px;
+    padding: 12px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #f1d779, #c49a28);
+    color: #101827;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-acessar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+}
+
+.seta-acesso {
+    font-size: 22px;
+}
+
+.mensagem-erro {
+    margin-bottom: 22px;
+    padding: 13px;
+    border: 1px solid rgba(255, 90, 90, 0.4);
+    border-radius: 8px;
+    background: rgba(180, 35, 35, 0.12);
+    color: #ff9999;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.mensagem-erro span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    margin-right: 7px;
+    border: 1px solid #ff9999;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.divisor-acesso {
+    height: 1px;
+    margin: 28px 0 22px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.voltar-inicio {
+    display: inline-block;
+    color: #aeb9c9;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.voltar-inicio:hover {
+    color: #d4af37;
+}
+
+.voltar-inicio span {
+    margin-right: 7px;
+    font-size: 16px;
+}
+
+.rodape-acesso {
+    margin-top: 25px;
+    color: #69778b;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* RECUPERAÇÃO */
+
+.recuperacao-acesso {
+    padding-top: 10px;
+}
+
+.icone-alerta {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+    color: #d4af37;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.recuperacao-acesso h2 {
+    color: #fff;
+    font-size: 20px;
+}
+
+.recuperacao-acesso p {
+    color: #aeb9c9;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 15px 0 24px;
+}
+
+.botao-recuperar,
+.botao-tentar {
+    display: block;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    transition: 0.3s;
+}
+
+.botao-recuperar {
+    background: linear-gradient(135deg, #f1d779, #c49a28);
+    color: #101827;
+}
+
+.botao-tentar {
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: #d4af37;
+}
+
+.botao-recuperar:hover,
+.botao-tentar:hover {
+    transform: translateY(-2px);
+}
+
+/* CARREGAMENTO */
+
+/* TELA DE CARREGAMENTO */
+
+.carregamento {
+    display: none !important;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(5, 12, 24, 0.96);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+.carregamento.ativo {
+    display: flex !important;
+}
+
+.carregamento h2 {
+    color: #d4af37;
+    margin-top: 22px;
+    font-size: 18px;
+}
+
+.carregamento p {
+    color: #fff;
+    margin-top: 10px;
+}
+
+.spinner {
+    width: 55px;
+    height: 55px;
+    border: 5px solid rgba(212, 175, 55, 0.2);
+    border-top-color: #d4af37;
+    border-radius: 50%;
+    animation: girar-carregamento 0.8s linear infinite;
+}
+
+@keyframes girar-carregamento {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 500px) {
+
+    .caixa-acesso {
+        padding: 35px 23px 25px;
+    }
+
+    .cabecalho-acesso h1 {
+        font-size: 23px;
+    }
+
+    .acesso-identidade {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+/* FUNDO COM ESCUDOS DOS CLUBES */
+
+.fundo-escudos {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.pagina-acesso .acesso-container {
+    position: relative;
+    z-index: 2;
+}
+
+.escudo {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+    opacity: 0.23;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.12));
+    animation: flutuar-escudo 7s ease-in-out infinite;
+}
+
+/* POSICIONAMENTO */
+
+.escudo-1 {
+    top: 5%;
+    left: 5%;
+    width: 125px;
+}
+
+.escudo-2 {
+    top: 18%;
+    right: 7%;
+    width: 115px;
+}
+
+.escudo-3 {
+    bottom: 12%;
+    left: 8%;
+    width: 135px;
+}
+
+.escudo-4 {
+    bottom: 5%;
+    right: 8%;
+    width: 110px;
+}
+
+.escudo-5 {
+    top: 42%;
+    left: 2%;
+    width: 100px;
+}
+
+.escudo-6 {
+    top: 55%;
+    right: 2%;
+    width: 125px;
+}
+
+.escudo-7 {
+    top: 2%;
+    right: 37%;
+    width: 90px;
+}
+
+.escudo-8 {
+    bottom: 2%;
+    left: 42%;
+    width: 105px;
+}
+
+.escudo-9 {
+    top: 28%;
+    left: 17%;
+    width: 100px;
+}
+
+.escudo-10 {
+    top: 30%;
+    right: 18%;
+    width: 125px;
+}
+
+.escudo-11 {
+    bottom: 28%;
+    left: 20%;
+    width: 115px;
+}
+
+.escudo-12 {
+    bottom: 25%;
+    right: 19%;
+    width: 105px;
+}
+
+@keyframes flutuar-escudo {
+
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -13px;
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+    .escudo {
+        width: 75px;
+        height: 75px;
+        opacity: 0.16;
+    }
+}
+
+
+/* ==========================================
+   NOVA TELA DE CADASTRO
+========================================== */
+
+.pagina-cadastro {
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px 18px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.13), transparent 35%),
+        linear-gradient(135deg, #080d17, #101c2e 55%, #080d17);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.pagina-cadastro * {
+    box-sizing: border-box;
+}
+
+.cadastro-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 540px;
+    margin: auto;
+    text-align: center;
+}
+
+.cadastro-identidade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 25px;
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.cadastro-linha-dourada {
+    width: 35px;
+    height: 1px;
+    background: #d4af37;
+}
+
+.caixa-cadastro {
+    position: relative;
+    padding: 38px 38px 28px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #152943, #0d192b);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    text-align: left;
+}
+
+.caixa-cadastro::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+.icone-cadastro {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #d4af37;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.08);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.12);
+}
+
+.icone-cadastro span {
+    color: #e5c45b;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.cabecalho-cadastro {
+    text-align: center;
+}
+
+.subtitulo-cadastro {
+    color: #d4af37;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.cabecalho-cadastro h1 {
+    margin: 12px 0;
+    color: #fff;
+    font-size: 27px;
+    line-height: 1.3;
+}
+
+.cabecalho-cadastro h1 span {
+    color: #d4af37;
+}
+
+.cabecalho-cadastro p {
+    margin: 0 0 28px;
+    color: #aeb9c9;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.titulo-dados {
+    margin: 0 0 23px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    color: #d4af37;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.campo-cadastro {
+    margin-bottom: 20px;
+}
+
+.campo-cadastro label {
+    display: block;
+    margin-bottom: 9px;
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.campo-cadastro label span {
+    color: #8795a8;
+    font-size: 10px;
+}
+
+.campo-cadastro input {
+    width: 100%;
+    height: 49px;
+    padding: 12px 15px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 8px;
+    outline: none;
+    background: rgba(4, 12, 23, 0.65);
+    color: #fff;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.campo-cadastro input:focus {
+    border-color: #e5c45b;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+.campo-cadastro input::placeholder {
+    color: #718096;
+}
+
+.campo-cadastro small {
+    display: block;
+    margin-top: 8px;
+    color: #8290a4;
+    font-size: 10px;
+}
+
+.botao-cadastrar {
+    width: 100%;
+    min-height: 55px;
+    margin-top: 8px;
+    padding: 12px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #f1d779, #c49a28);
+    color: #101827;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-cadastrar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+}
+
+.botao-cadastrar:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+.seta-cadastro {
+    font-size: 22px;
+}
+
+.pagina-cadastro .mensagem-erro {
+    margin-bottom: 22px;
+    padding: 13px;
+    border: 1px solid rgba(255, 90, 90, 0.4);
+    border-radius: 8px;
+    background: rgba(180, 35, 35, 0.12);
+    color: #ff9999;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.divisor-cadastro {
+    height: 1px;
+    margin: 27px 0 20px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.voltar-cadastro {
+    display: block;
+    text-align: center;
+    color: #aeb9c9;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.voltar-cadastro:hover {
+    color: #d4af37;
+}
+
+.voltar-cadastro span {
+    margin-right: 7px;
+    font-size: 16px;
+}
+
+.rodape-cadastro {
+    margin-top: 24px;
+    color: #69778b;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   BANDEIRAS FLUTUANTES
+========================================== */
+
+.fundo-bandeiras {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bandeira {
+    position: absolute;
+    display: block;
+    width: 105px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 7px;
+    opacity: 0.32;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 7px 22px rgba(0, 0, 0, 0.35);
+    animation: movimento-bandeira 9s ease-in-out infinite;
+    will-change: transform;
+}
+
+/* POSIÇÕES */
+
+.bandeira-1 {
+    top: 5%;
+    left: 4%;
+}
+
+.bandeira-2 {
+    top: 18%;
+    right: 5%;
+}
+
+.bandeira-3 {
+    top: 45%;
+    left: 2%;
+}
+
+.bandeira-4 {
+    bottom: 10%;
+    right: 5%;
+}
+
+.bandeira-5 {
+    bottom: 5%;
+    left: 8%;
+}
+
+.bandeira-6 {
+    top: 70%;
+    right: 17%;
+}
+
+.bandeira-7 {
+    top: 8%;
+    left: 27%;
+}
+
+.bandeira-8 {
+    top: 30%;
+    right: 20%;
+}
+
+.bandeira-9 {
+    bottom: 30%;
+    left: 16%;
+}
+
+.bandeira-10 {
+    top: 55%;
+    right: 4%;
+}
+
+.bandeira-11 {
+    bottom: 5%;
+    right: 32%;
+}
+
+.bandeira-12 {
+    top: 3%;
+    right: 35%;
+}
+
+.bandeira-13 {
+    top: 25%;
+    left: 12%;
+}
+
+.bandeira-14 {
+    bottom: 18%;
+    right: 12%;
+}
+
+.bandeira-15 {
+    top: 65%;
+    left: 4%;
+}
+
+.bandeira-16 {
+    top: 42%;
+    right: 13%;
+}
+
+.bandeira-17 {
+    top: 12%;
+    right: 15%;
+}
+
+.bandeira-18 {
+    bottom: 8%;
+    left: 36%;
+}
+
+.bandeira-19 {
+    top: 35%;
+    left: 5%;
+}
+
+.bandeira-20 {
+    bottom: 35%;
+    right: 3%;
+}
+
+.bandeira-21 {
+    top: 75%;
+    left: 25%;
+}
+
+.bandeira-22 {
+    top: 50%;
+    left: 25%;
+}
+
+.bandeira-23 {
+    bottom: 20%;
+    right: 35%;
+}
+
+.bandeira-24 {
+    top: 15%;
+    left: 45%;
+}
+
+.bandeira-25 {
+    top: 80%;
+    right: 45%;
+}
+
+.bandeira-26 {
+    top: 38%;
+    right: 40%;
+}
+
+/* MOVIMENTOS EM DIFERENTES DIREÇÕES */
+
+@keyframes movimento-bandeira {
+    0% {
+        transform: translate(0, 0) rotate(-4deg);
+    }
+
+    25% {
+        transform: translate(18px, -22px) rotate(3deg);
+    }
+
+    50% {
+        transform: translate(-12px, -38px) rotate(-2deg);
+    }
+
+    75% {
+        transform: translate(-22px, 12px) rotate(4deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(-4deg);
+    }
+}
+
+/* VARIAÇÃO DE VELOCIDADE E TRAJETÓRIA */
+
+.bandeira-1,
+.bandeira-8,
+.bandeira-15,
+.bandeira-22 {
+    animation-duration: 8s;
+}
+
+.bandeira-2,
+.bandeira-9,
+.bandeira-16,
+.bandeira-23 {
+    animation-duration: 11s;
+    animation-delay: -3s;
+}
+
+.bandeira-3,
+.bandeira-10,
+.bandeira-17,
+.bandeira-24 {
+    animation-duration: 13s;
+    animation-delay: -5s;
+}
+
+.bandeira-4,
+.bandeira-11,
+.bandeira-18,
+.bandeira-25 {
+    animation-duration: 10s;
+    animation-delay: -2s;
+}
+
+.bandeira-5,
+.bandeira-12,
+.bandeira-19,
+.bandeira-26 {
+    animation-duration: 15s;
+    animation-delay: -7s;
+}
+
+.bandeira-6,
+.bandeira-7,
+.bandeira-13,
+.bandeira-14,
+.bandeira-20,
+.bandeira-21 {
+    animation-duration: 12s;
+    animation-delay: -4s;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    .bandeira {
+        width: 65px;
+        height: 44px;
+        opacity: 0.22;
+    }
+}
+
+
+/* ==========================================
+   TELA DE RECUPERAÇÃO DE CARTEIRINHA
+========================================== */
+
+.pagina-recuperacao {
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px 18px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.12), transparent 38%),
+        linear-gradient(135deg, #080d17, #101c2e 55%, #080d17);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.pagina-recuperacao * {
+    box-sizing: border-box;
+}
+
+.recuperacao-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 510px;
+    margin: auto;
+    text-align: center;
+}
+
+.recuperacao-identidade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 25px;
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.recuperacao-identidade span {
+    width: 35px;
+    height: 1px;
+    background: #d4af37;
+}
+
+.caixa-recuperacao {
+    position: relative;
+    padding: 40px 36px 28px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #152943, #0d192b);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+.caixa-recuperacao::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+.icone-recuperacao {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #d4af37;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.08);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.12);
+}
+
+.icone-recuperacao span {
+    color: #e5c45b;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.cabecalho-recuperacao {
+    text-align: center;
+}
+
+.subtitulo-recuperacao {
+    color: #d4af37;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.cabecalho-recuperacao h1,
+.resultado-recuperacao h1 {
+    margin: 13px 0;
+    color: #fff;
+    font-size: 25px;
+    line-height: 1.4;
+}
+
+.cabecalho-recuperacao h1 span,
+.resultado-recuperacao h1 span {
+    color: #d4af37;
+}
+
+.cabecalho-recuperacao p,
+.resultado-recuperacao p {
+    color: #aeb9c9;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+/* CAMPO CPF */
+
+.campo-recuperacao {
+    text-align: left;
+    margin-bottom: 22px;
+}
+
+.campo-recuperacao label {
+    display: block;
+    margin-bottom: 10px;
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.campo-recuperacao input {
+    width: 100%;
+    height: 56px;
+    padding: 12px 16px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 9px;
+    outline: none;
+    background: rgba(4, 12, 23, 0.65);
+    color: #fff;
+    font-size: 18px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.campo-recuperacao input:focus {
+    border-color: #e5c45b;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+.campo-recuperacao input::placeholder {
+    color: #718096;
+}
+
+.campo-recuperacao small {
+    display: block;
+    margin-top: 9px;
+    color: #8290a4;
+    font-size: 10px;
+}
+
+/* BOTÕES */
+
+.botao-recuperar-novo {
+    width: 100%;
+    min-height: 55px;
+    padding: 13px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #f1d779, #c49a28);
+    color: #101827;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-recuperar-novo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+}
+
+.botao-recuperar-novo:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+}
+
+.link-recuperacao {
+    margin-top: 20px;
+}
+
+/* RESULTADO DA BUSCA */
+
+.resultado-recuperacao {
+    padding: 10px 0;
+    text-align: center;
+}
+
+.simbolo-resultado {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #d4af37;
+    border-radius: 50%;
+    color: #e5c45b;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.dados-encontrados {
+    margin: 24px 0;
+    padding: 18px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 10px;
+    background: rgba(4, 12, 23, 0.45);
+    text-align: left;
+}
+
+.dados-encontrados div+div {
+    margin-top: 18px;
+}
+
+.dados-encontrados small {
+    display: block;
+    margin-bottom: 8px;
+    color: #d4af37;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.dados-encontrados strong {
+    color: #fff;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.dados-encontrados .codigo-encontrado {
+    color: #e5c45b;
+    font-size: 23px;
+    letter-spacing: 4px;
+}
+
+.erro-recuperacao .simbolo-resultado {
+    border-color: #e09b62;
+    color: #e09b62;
+}
+
+/* LINKS INFERIORES */
+
+.divisor-recuperacao {
+    height: 1px;
+    margin: 28px 0 20px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.voltar-recuperacao {
+    display: block;
+    margin-top: 15px;
+    color: #aeb9c9;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.voltar-recuperacao:hover {
+    color: #d4af37;
+}
+
+.rodape-recuperacao {
+    margin-top: 25px;
+    color: #69778b;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   NOMES DOS JOGADORES NO FUNDO
+========================================== */
+
+.fundo-jogadores {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.nome-jogador {
+    position: absolute;
+    display: block;
+    white-space: nowrap;
+    color: #d4af37;
+    opacity: 0.20;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 0 3px 15px rgba(212, 175, 55, 0.2);
+    animation: flutuar-jogador 12s ease-in-out infinite;
+    will-change: transform;
+}
+
+.nome-jogador:nth-child(even) {
+    color: #ffffff;
+    opacity: 0.16;
+}
+
+/* POSIÇÕES */
+
+.jogador-1 {
+    top: 5%;
+    left: 4%;
+    font-size: 38px;
+}
+
+.jogador-2 {
+    top: 17%;
+    right: 5%;
+    font-size: 30px;
+}
+
+.jogador-3 {
+    top: 35%;
+    left: 3%;
+}
+
+.jogador-4 {
+    bottom: 12%;
+    left: 5%;
+    font-size: 31px;
+}
+
+.jogador-5 {
+    bottom: 5%;
+    right: 8%;
+}
+
+.jogador-6 {
+    top: 55%;
+    right: 3%;
+    font-size: 34px;
+}
+
+.jogador-7 {
+    top: 3%;
+    left: 39%;
+    font-size: 27px;
+}
+
+.jogador-8 {
+    bottom: 3%;
+    left: 38%;
+    font-size: 32px;
+}
+
+.jogador-9 {
+    top: 25%;
+    left: 15%;
+}
+
+.jogador-10 {
+    top: 28%;
+    right: 13%;
+    font-size: 22px;
+}
+
+.jogador-11 {
+    bottom: 28%;
+    left: 13%;
+}
+
+.jogador-12 {
+    bottom: 25%;
+    right: 12%;
+    font-size: 22px;
+}
+
+.jogador-13 {
+    top: 12%;
+    left: 23%;
+    font-size: 36px;
+}
+
+.jogador-14 {
+    top: 43%;
+    right: 3%;
+    font-size: 23px;
+}
+
+.jogador-15 {
+    bottom: 18%;
+    left: 30%;
+    font-size: 35px;
+}
+
+.jogador-16 {
+    top: 65%;
+    right: 18%;
+    font-size: 34px;
+}
+
+.jogador-17 {
+    top: 78%;
+    left: 12%;
+    font-size: 28px;
+}
+
+.jogador-18 {
+    top: 8%;
+    right: 23%;
+    font-size: 31px;
+}
+
+.jogador-19 {
+    bottom: 8%;
+    left: 48%;
+    font-size: 23px;
+}
+
+.jogador-20 {
+    top: 32%;
+    left: 35%;
+    font-size: 22px;
+}
+
+.jogador-21 {
+    top: 72%;
+    right: 5%;
+}
+
+.jogador-22 {
+    top: 48%;
+    left: 12%;
+    font-size: 22px;
+}
+
+.jogador-23 {
+    bottom: 38%;
+    right: 7%;
+    font-size: 22px;
+}
+
+.jogador-24 {
+    top: 88%;
+    right: 35%;
+    font-size: 24px;
+}
+
+/* MOVIMENTO EM VÁRIAS DIREÇÕES */
+
+@keyframes flutuar-jogador {
+    0% {
+        transform: translate(0, 0) rotate(-3deg);
+    }
+
+    25% {
+        transform: translate(25px, -30px) rotate(2deg);
+    }
+
+    50% {
+        transform: translate(-18px, -48px) rotate(-2deg);
+    }
+
+    75% {
+        transform: translate(-30px, 18px) rotate(3deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(-3deg);
+    }
+}
+
+/* VELOCIDADES DIFERENTES */
+
+.jogador-1,
+.jogador-7,
+.jogador-13,
+.jogador-19 {
+    animation-duration: 9s;
+}
+
+.jogador-2,
+.jogador-8,
+.jogador-14,
+.jogador-20 {
+    animation-duration: 13s;
+    animation-delay: -3s;
+}
+
+.jogador-3,
+.jogador-9,
+.jogador-15,
+.jogador-21 {
+    animation-duration: 15s;
+    animation-delay: -5s;
+}
+
+.jogador-4,
+.jogador-10,
+.jogador-16,
+.jogador-22 {
+    animation-duration: 11s;
+    animation-delay: -2s;
+}
+
+.jogador-5,
+.jogador-11,
+.jogador-17,
+.jogador-23 {
+    animation-duration: 17s;
+    animation-delay: -7s;
+}
+
+.jogador-6,
+.jogador-12,
+.jogador-18,
+.jogador-24 {
+    animation-duration: 14s;
+    animation-delay: -4s;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+    .caixa-recuperacao {
+        padding: 32px 22px 25px;
+    }
+
+    .cabecalho-recuperacao h1,
+    .resultado-recuperacao h1 {
+        font-size: 22px;
+    }
+
+    .nome-jogador {
+        font-size: 17px !important;
+        opacity: 0.12;
+        letter-spacing: 1px;
+    }
+
+    .recuperacao-identidade {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+}
+
+/* RESPEITA A PREFERÊNCIA POR MENOS ANIMAÇÕES */
+
+@media (prefers-reduced-motion: reduce) {
+    .nome-jogador {
+        animation: none;
+    }
+}
+
+/* BOTÃO COPIAR CÓDIGO */
+
+.botao-copiar-codigo {
+    display: block;
+    margin-top: 13px;
+    padding: 10px 15px;
+    border: 1px solid #d4af37;
+    border-radius: 7px;
+    background: rgba(212, 175, 55, 0.10);
+    color: #e5c45b;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao-copiar-codigo:hover {
+    background: #d4af37;
+    color: #101827;
+}
+
+.botao-copiar-codigo.copiado {
+    background: #176b45;
+    border-color: #35c987;
+    color: white;
+}
+
+
+/* ========================================
+   CARTEIRINHA 3D - ANIMAÇÃO FRENTE E VERSO
+======================================== */
+
+.carteirinha-area {
+    width: 100%;
+    max-width: 900px;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.carteirinha {
+    perspective: 1200px;
+    display: block;
+    position: relative;
+    overflow: visible;
+    padding: 0;
+    border-radius: 4mm;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.carteirinha-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.carteirinha.virada .carteirinha-inner {
+    transform: rotateY(180deg);
+}
+
+.carteirinha .frente-carteirinha,
+.carteirinha .verso-carteirinha {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    flex: none;
+    min-width: 100%;
+    padding: 3mm;
+    box-sizing: border-box;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 3mm;
+}
+
+.carteirinha .frente-carteirinha {
+    transform: rotateY(0deg);
+}
+
+.carteirinha .verso-carteirinha {
+    transform: rotateY(180deg);
+}
+
+/* CONTROLES */
+
+.controles-carteirinha {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px auto;
+}
+
+.botoes-sucesso {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px auto;
+}
+
+.baixar-pdf,
+.virar-carteirinha {
+    min-width: 230px;
+    padding: 16px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 900;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.baixar-pdf {
+    background: linear-gradient(135deg, #c9a646, #f5d77a);
+    color: #111;
+    border: 2px solid #a47b20;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+}
+
+.virar-carteirinha {
+    background: #14243a;
+    color: #f5d77a;
+    border: 2px solid #d4af37;
+}
+
+.baixar-pdf:hover,
+.virar-carteirinha:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 600px) {
+    .botoes-sucesso {
+        flex-direction: column;
+    }
+
+    .baixar-pdf,
+    .virar-carteirinha {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.instrucao-carteirinha {
+    color: #d4af37;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .carteirinha {
+        width: 95vw;
+        height: calc(95vw * 60 / 170);
+        min-height: 180px;
+    }
+
+    .carteirinha .frente-carteirinha,
+    .carteirinha .verso-carteirinha {
+        padding: 2mm;
+    }
+
+    .carteirinha .cabecalho-carteirinha h2 {
+        font-size: 8pt;
+    }
+
+    .carteirinha .lista-informacoes p,
+    .carteirinha .dados-verso p {
+        font-size: 5.5pt;
+    }
+
+    .carteirinha .qr-carteirinha {
+        width: 19mm;
+        height: 19mm;
+    }
+
+    .controles-carteirinha {
+        flex-direction: column;
+        padding: 0 15px;
+    }
+
+    #botao-virar,
+    .botao-baixar-pdf {
+        width: 100%;
+    }
+
+}
+
+/* ========================================
+   ANIMAÇÃO DE VIRAR CARTEIRINHA
+======================================== */
+
+.carteirinha {
+    position: relative;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s ease;
+}
+
+.carteirinha.virada {
+    transform: rotateY(180deg);
+}
+
+.carteirinha .frente-carteirinha,
+.carteirinha .verso-carteirinha {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.carteirinha .verso-carteirinha {
+    transform: rotateY(180deg);
+}
+
+/* FOTO DO TORCEDOR - FUNDO LATERAL */
+.foto-torcedor {
+    position: absolute;
+    left: 4mm;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32mm;
+    height: 38mm;
+    overflow: hidden;
+    border: 0.8mm solid #d4af37;
+    border-radius: 2mm;
+    background: #ffffff;
+    z-index: 1;
+    opacity: 0.90;
+}
+
+.foto-torcedor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* INFORMAÇÕES NA FRENTE DA FOTO */
+.grupo-informacoes {
+    position: relative;
+    z-index: 2;
+    margin-left: 20mm;
+    width: calc(100% - 20mm);
+}
+
+.lista-informacoes {
+    position: relative;
+    z-index: 3;
+}
+
+
+/* ========================================
+   VIRADA 3D DA CARTEIRINHA
+======================================== */
+
+.carteirinha {
+    position: relative;
+    display: block;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+    overflow: visible;
+    box-shadow: none;
+}
+
+.frente-carteirinha,
+.verso-carteirinha {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 3mm;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.frente-carteirinha {
+    transform: rotateY(0deg);
+}
+
+.verso-carteirinha {
+    transform: rotateY(180deg);
+}
+
+.carteirinha.virada {
+    transform: rotateY(180deg);
+}
+
+
+/* ========================================
+   ACABAMENTO FINAL - CARTEIRINHA ID-1
+======================================== */
+
+.cabecalho-carteirinha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2mm;
+}
+
+.cabecalho-carteirinha h2 {
+    font-size: 7pt;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+    text-align: center;
+}
+
+.bandeira-brasil {
+    width: 24px;
+    height: 16px;
+}
+
+.losango {
+    width: 10px;
+    height: 10px;
+    top: 2px;
+    left: 6px;
+}
+
+.circulo {
+    width: 6px;
+    height: 6px;
+    top: 5px;
+    left: 8px;
+}
+
+.grupo-informacoes {
+    margin-top: 1mm;
+    gap: 2mm;
+}
+
+.lista-informacoes p {
+    font-size: 5.5pt;
+    line-height: 1.25;
+    margin: 1mm 0;
+}
+
+.selo-destaque {
+    width: 9mm;
+    height: 9mm;
+    font-size: 12pt;
+    right: 1mm;
+}
+
+.aviso-carteirinha {
+    font-size: 5pt !important;
+    padding: 1.5mm 1mm;
+}
+
+.avisos-verso p {
+    font-size: 3.5pt;
+}
+
+.dados-verso p {
+    font-size: 5.5pt;
+    line-height: 1.3;
+    margin: 1.2mm 0;
+}
+
+
+/* ========================================
+   ORGANIZAÇÃO DOS DADOS - FRENTE ID-1
+======================================== */
+
+.frente-carteirinha .cabecalho-carteirinha {
+    height: 9mm;
+    margin-bottom: 1mm;
+}
+
+.frente-carteirinha .grupo-informacoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 3mm;
+    height: 31mm;
+    margin-top: 1mm;
+}
+
+.frente-carteirinha .foto-torcedor {
+    flex: 0 0 20mm;
+    width: 20mm;
+    height: 26mm;
+}
+
+.frente-carteirinha .lista-informacoes {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5mm;
+    flex: 1;
+    min-width: 0;
+    padding-right: 1mm;
+}
+
+.frente-carteirinha .lista-informacoes p {
+    margin: 0;
+    font-size: 5.5pt;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.frente-carteirinha .selo-destaque {
+    position: absolute;
+    right: 2mm;
+    top: 2mm;
+    width: 7mm;
+    height: 7mm;
+    font-size: 10pt;
+}
+
+.frente-carteirinha .aviso-carteirinha {
+    bottom: 0;
+    font-size: 4.5pt !important;
+    padding: 1mm;
+}
+
+
+/* ==========================================
+   CORREÇÃO DEFINITIVA DA CARTEIRINHA
+========================================== */
+
+/* Estrutura da área */
+
+.carteirinha-area {
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Cartão */
+
+.carteirinha {
+    position: relative;
+    display: block;
+    width: 85.6mm;
+    height: 53.98mm;
+    max-width: 95vw;
+    min-height: 0;
+    margin: 20px auto;
+    padding: 0;
+    overflow: visible;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* Frente e verso */
+
+.carteirinha-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.85s ease;
+}
+
+.carteirinha .frente-carteirinha,
+.carteirinha .verso-carteirinha {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: 3mm;
+    box-sizing: border-box;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.carteirinha .frente-carteirinha {
+    transform: rotateY(0deg);
+}
+
+.carteirinha .verso-carteirinha {
+    transform: rotateY(180deg);
+}
+
+.carteirinha.virada .carteirinha-inner {
+    transform: rotateY(180deg);
+}
+
+/* Organização dos dados */
+
+.grupo-informacoes {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2mm;
+    width: 100%;
+    height: 32mm;
+    margin: 2mm 0 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Informações à esquerda */
+
+.lista-informacoes {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    z-index: auto;
+}
+
+.lista-informacoes p {
+    margin: 1.2mm 0;
+    font-size: 5.5pt;
+    line-height: 1.35;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* Foto à direita */
+
+.foto-torcedor {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    order: 2;
+    flex: 0 0 21mm;
+    width: 21mm;
+    height: 27mm;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0.8mm solid #d4af37;
+    border-radius: 2mm;
+    background: #ffffff;
+    opacity: 1;
+    z-index: auto;
+    box-sizing: border-box;
+}
+
+.foto-torcedor img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Selo especial */
+
+.selo-destaque {
+    position: static;
+    order: 3;
+    flex: 0 0 8mm;
+    width: 8mm;
+    height: 8mm;
+    margin: 0;
+    padding: 0;
+    transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1mm double #d4af37;
+    border-radius: 50%;
+    background: radial-gradient(circle, #292929, #050505);
+    color: #e5c15b;
+    font-size: 12pt;
+    font-weight: 900;
+    box-shadow: 0 0 3px #d4af37;
+}
+
+/* Frase inferior */
+
+.frente-carteirinha {
+    padding-bottom: 10mm;
+}
+
+.aviso-carteirinha {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin: 0 !important;
+    padding: 2mm 1mm;
+    box-sizing: border-box;
+    text-align: center !important;
+    font-size: 5pt !important;
+    font-weight: bold;
+}
+
+/* Botões abaixo do cartão */
+
+.controles-carteirinha {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin: 25px auto;
+}
+
+.instrucao-carteirinha {
+    position: relative;
+    z-index: 10;
+    margin: 10px auto;
+    text-align: center;
+}
+
+main>.voltar {
+    position: relative;
+    z-index: 10;
+    display: block;
+    width: 260px;
+    max-width: 90%;
+    margin: 25px auto;
+}
+
+/* Ajustes para telas pequenas */
+
+@media (max-width: 600px) {
+
+    .carteirinha {
+        width: 95vw;
+        height: calc(95vw * 53.98 / 85.6);
+        min-height: 0;
+    }
+
+    .carteirinha .frente-carteirinha,
+    .carteirinha .verso-carteirinha {
+        padding: 2mm;
+    }
+
+    .grupo-informacoes {
+        gap: 1.5mm;
+    }
+
+    .foto-torcedor {
+        flex-basis: 19mm;
+        width: 19mm;
+        height: 25mm;
+    }
+
+    .selo-destaque {
+        flex-basis: 7mm;
+        width: 7mm;
+        height: 7mm;
+        font-size: 10pt;
+    }
+
+    .controles-carteirinha {
+        flex-direction: column;
+    }
+
+    #botao-virar,
+    .botao-baixar-pdf {
+        width: 100%;
+    }
+}
+
+
+/* INVERTER POSIÇÃO DA FOTO E DAS INFORMAÇÕES */
+
+.grupo-informacoes {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4mm;
+}
+
+/* FOTO À ESQUERDA */
+
+.foto-torcedor {
+    order: 1;
+    flex: 0 0 25mm;
+    width: 25mm;
+    height: 32mm;
+    position: relative;
+    margin: 0;
+    transform: none;
+}
+
+/* INFORMAÇÕES À DIREITA */
+
+.lista-informacoes {
+    order: 2;
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+/* SELO ESPECIAL */
+
+.selo-destaque {
+    position: absolute;
+    top: -2mm;
+    right: 0;
+    order: 3;
+}
+
+/* FOTO MENOR NA CARTEIRINHA */
+.foto-torcedor {
+    width: 20mm !important;
+    height: 25mm !important;
+    flex: 0 0 20mm !important;
+}
+
+.foto-torcedor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* CORREÇÃO DEFINITIVA DA FRENTE NA ABA ACESSAR */
+
+.cartao-acesso .frente-carteirinha .grupo-informacoes {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    width: 100% !important;
+    height: 30mm !important;
+    margin: 2mm 0 0 !important;
+    padding: 0 !important;
+    gap: 4mm !important;
+
+    left: auto !important;
+    transform: none !important;
+}
+
+/* FOTO FIXA À ESQUERDA */
+
+.cartao-acesso .frente-carteirinha .grupo-informacoes>.foto-torcedor {
+    position: relative !important;
+
+    order: 1 !important;
+    flex: 0 0 20mm !important;
+
+    width: 20mm !important;
+    height: 25mm !important;
+
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+
+    margin: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    z-index: 1 !important;
+}
+
+/* TODOS OS DADOS À DIREITA */
+
+.cartao-acesso .frente-carteirinha .grupo-informacoes>.lista-informacoes {
+    position: relative !important;
+
+    order: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 2 !important;
+}
+
+.cartao-acesso .frente-carteirinha .lista-informacoes p {
+    position: static !important;
+    display: block !important;
+
+    margin: 1.5mm 0 !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+    font-size: 6.5pt !important;
+    line-height: 1.3 !important;
+}
+
+/* SELO NO CANTO DIREITO */
+
+.cartao-acesso .frente-carteirinha .selo-destaque {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    z-index: 3 !important;
+}
+
+/* IMAGEM */
+
+.cartao-acesso .foto-torcedor img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+
+/* =====================================
+   FOTO OBRIGATÓRIA - CADASTRO
+===================================== */
+
+.pagina-cadastro .campo-foto {
+    margin-top: 22px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pagina-cadastro .campo-foto>label {
+    color: #d4af37;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.pagina-cadastro .campo-foto p {
+    color: #b8c5d6;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pagina-cadastro .campo-foto input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    color: #b8c5d6;
+    background: #0b1728;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.pagina-cadastro .campo-foto input[type="file"]::file-selector-button {
+    padding: 9px 13px;
+    margin-right: 12px;
+    color: #0b1728;
+    background: #d4af37;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pagina-cadastro .campo-foto hr {
+    width: 100%;
+    border: none;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    margin: 5px 0;
+}
+
+.pagina-cadastro .campo-foto button {
+    width: fit-content;
+    padding: 11px 17px;
+    color: #0b1728;
+    background: #d4af37;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.pagina-cadastro .campo-foto button:hover {
+    background: #edcc65;
+    transform: translateY(-1px);
+}
+
+.pagina-cadastro .campo-foto video,
+.pagina-cadastro .campo-foto img {
+    border: 2px solid #d4af37;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.pagina-cadastro .campo-foto img {
+    aspect-ratio: 1 / 1;
+}
+
+.pagina-cadastro .campo-foto button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Informações técnicas do escudo */
+.pagina-cadastro #teste-id,
+.pagina-cadastro #teste-escudo {
+    font-size: 8px !important;
+    opacity: 0.55;
+}
+
+.pagina-cadastro .campo-cadastro p {
+    font-size: 8px !important;
+    line-height: 1.2;
+    margin-top: 3px;
+}
+
+/* BOTÃO BUSCAR ESCUDO */
+.pagina-cadastro .campo-cadastro button {
+    padding: 12px 18px;
+    background: #d4af37;
+    color: #0b1728;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.pagina-cadastro .campo-cadastro button:hover {
+    background: #edcc65;
+    transform: translateY(-1px);
+}
+
+/* SETINHAS DO CAMPO ANO */
+.pagina-cadastro input[type="number"] {
+    color-scheme: dark;
+    accent-color: #d4af37;
+}
+
+/* PADRONIZAÇÃO DAS SETINHAS */
+.pagina-cadastro input[type="number"]::-webkit-inner-spin-button,
+.pagina-cadastro input[type="number"]::-webkit-outer-spin-button {
+    opacity: 1;
+    cursor: pointer;
+    filter: sepia(1) saturate(5) hue-rotate(5deg);
+}
+
+/* BOTÃO VOLTAR AO INÍCIO — PADRÃO DA ABA DE ACESSO */
+
+.voltar-inicio {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background-color: #263c59;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.voltar-inicio:hover {
+    background-color: #344f70;
+}
+
+
+/* BOTÕES DE VOLTAR DA RECUPERAÇÃO */
+.pagina-recuperacao .voltar-inicio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+.pagina-recuperacao .voltar-inicio span {
+    font-size: inherit;
+}
+
+
+/* ========================================
+   RANKING DOS 4 TIMES MAIS CADASTRADOS
+======================================== */
+
+.secao-ranking {
+    max-width: 1050px;
+    margin: 75px auto;
+    padding: 35px 25px;
+    color: #ffffff;
+}
+
+.titulo-ranking {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.etiqueta-ranking {
+    color: #d4af37;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 4px;
+}
+
+.titulo-ranking h2 {
+    margin: 12px 0;
+    font-size: clamp(27px, 4vw, 40px);
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.titulo-ranking h2 span {
+    color: #d4af37;
+}
+
+.titulo-ranking p {
+    color: #aeb9c9;
+    font-size: 15px;
+}
+
+.tabela-ranking {
+    background: #101e31;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.cabecalho-ranking,
+.linha-ranking {
+    display: grid;
+    grid-template-columns: 110px 1fr 160px;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 25px;
+}
+
+.cabecalho-ranking {
+    background: #192b42;
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.linha-ranking {
+    min-height: 75px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    transition: background 0.25s;
+}
+
+.linha-ranking:hover {
+    background: #1a2c43;
+}
+
+.posicao-ranking {
+    display: flex;
+    align-items: center;
+}
+
+.medalha-ranking {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.medalha-ranking.primeiro {
+    background: #d4af37;
+    color: #172234;
+}
+
+.medalha-ranking.segundo {
+    background: #aeb8c5;
+    color: #172234;
+}
+
+.medalha-ranking.terceiro {
+    background: #a66a42;
+    color: #ffffff;
+}
+
+.medalha-ranking.quarto {
+    background: #263b55;
+    color: #ffffff;
+}
+
+.nome-time-ranking {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.escudo-ranking {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+    color: #d4af37;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.nome-time-ranking strong {
+    color: #ffffff;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.total-ranking {
+    color: #d4af37;
+    font-size: 23px;
+    font-weight: 900;
+    text-align: center;
+}
+
+.total-ranking small {
+    display: block;
+    margin-top: 3px;
+    color: #aeb9c9;
+    font-size: 10px;
+    font-weight: normal;
+}
+
+.ranking-vazio {
+    padding: 35px 15px;
+    color: #aeb9c9;
+    text-align: center;
+}
+
+.rodape-ranking {
+    margin-top: 18px;
+    color: #8998aa;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .secao-ranking {
+        padding: 25px 12px;
+        margin: 45px auto;
+    }
+
+    .cabecalho-ranking,
+    .linha-ranking {
+        grid-template-columns: 65px 1fr 95px;
+        gap: 8px;
+        padding: 14px 10px;
+    }
+
+    .cabecalho-ranking {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .nome-time-ranking {
+        gap: 8px;
+    }
+
+    .nome-time-ranking strong {
+        font-size: 12px;
+    }
+
+    .escudo-ranking {
+        width: 34px;
+        height: 34px;
+        font-size: 10px;
+    }
+
+    .medalha-ranking {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .total-ranking {
+        font-size: 19px;
+    }
+}
+
+
+.escudo-ranking {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    flex-shrink: 0;
+    padding: 3px;
+    background: #ffffff;
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+}
+
+@media (max-width: 600px) {
+    .escudo-ranking {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+
+/* =================================
+   ANIMAÇÕES EXTRAS
+================================= */
+
+/* Entrada suave do banner */
+.conteudo-banner {
+    animation: entradaSuave 1s ease both;
+}
+
+@keyframes entradaSuave {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animação dos botões */
+.botao-banner {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.botao-banner:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+}
+
+/* Animação dos cards */
+.opcoes .card {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.opcoes .card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+/* Entrada das linhas do ranking */
+.linha-ranking {
+    animation: aparecerLinha 0.6s ease both;
+}
+
+.linha-ranking:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.linha-ranking:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.linha-ranking:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.linha-ranking:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+@keyframes aparecerLinha {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Movimento suave nos estádios */
+.card-estadio,
+.cartao-estadio {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card-estadio:hover,
+.cartao-estadio:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Respeita quem prefere movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+
+    .conteudo-banner,
+    .linha-ranking {
+        animation: none;
+    }
+
+    .botao-banner,
+    .opcoes .card,
+    .card-estadio,
+    .cartao-estadio {
+        transition: none;
+    }
+}
+
+
+/* ==========================================
+   ANIMAÇÕES PREMIUM — SISTEMA DO TORCEDOR
+========================================== */
+
+/* Banner com movimento de profundidade */
+.banner-principal {
+    animation: revelarBanner 1.2s ease both;
+}
+
+@keyframes revelarBanner {
+    from {
+        opacity: 0;
+        background-position: center 65%;
+    }
+
+    to {
+        opacity: 1;
+        background-position: center;
+    }
+}
+
+/* Título com entrada progressiva */
+.titulo-principal {
+    animation: tituloEntrada 1s ease both;
+    animation-delay: 0.2s;
+}
+
+@keyframes tituloEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        letter-spacing: 8px;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 2px;
+    }
+}
+
+/* Luz dourada nos botões */
+.botao-banner {
+    position: relative;
+    overflow: hidden;
+}
+
+.botao-banner::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    transform: skewX(-25deg);
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.45),
+            transparent);
+    transition: left 0.7s ease;
+}
+
+.botao-banner:hover::after {
+    left: 150%;
+}
+
+/* Cards com profundidade */
+.opcoes .card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.opcoes .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(circle at top right,
+            rgba(212, 175, 55, 0.18),
+            transparent 65%);
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.opcoes .card:hover {
+    transform: translateY(-9px) scale(1.015);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.35);
+}
+
+.opcoes .card:hover::after {
+    opacity: 1;
+}
+
+/* Escudos do ranking */
+.escudo-ranking {
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.linha-ranking:hover .escudo-ranking {
+    transform: scale(1.12) rotate(-5deg);
+    filter: drop-shadow(0 0 7px rgba(212, 175, 55, 0.45));
+}
+
+/* Linhas do ranking */
+.linha-ranking {
+    transition: background 0.3s ease, padding 0.3s ease;
+}
+
+.linha-ranking:hover {
+    background: rgba(212, 175, 55, 0.07);
+}
+
+/* Cards dos estádios */
+.card-estadio,
+.cartao-estadio {
+    overflow: hidden;
+}
+
+.card-estadio img,
+.cartao-estadio img {
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.card-estadio:hover img,
+.cartao-estadio:hover img {
+    transform: scale(1.07);
+    filter: brightness(1.12);
+}
+
+/* Botões de filtros */
+.filtros-estadios button,
+.filtro-estadio {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.filtros-estadios button:hover,
+.filtro-estadio:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+}
+
+/* Modal dos estádios */
+.modal-estadio {
+    transition: opacity 0.35s ease;
+}
+
+.conteudo-modal-estadio {
+    animation: modalEntrada 0.4s ease both;
+}
+
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Movimento reduzido por acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ANIMAÇÃO DO RANKING AO ROLAR A PÁGINA */
+
+.secao-ranking {
+    opacity: 0;
+    transform: translateX(-100px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.secao-ranking.ranking-visivel {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* ANIMAÇÃO DA SEÇÃO DE ESTÁDIOS */
+
+.secao-estadios {
+    opacity: 0;
+    transform: translateX(100px);
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.secao-estadios.estadios-visiveis {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+.bola-interativa {
+    position: fixed;
+    top: 45%;
+    left: 45%;
+    z-index: 99999;
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #ffffff, #dce2e8 65%, #929ba5);
+    font-size: 57px;
+    line-height: 1;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.35),
+        inset -5px -7px 12px rgba(0, 0, 0, 0.18),
+        inset 4px 4px 10px rgba(255, 255, 255, 0.9);
+    will-change: left, top, transform;
+    isolation: isolate;
+    overflow: visible;
+}
+
+.bola-interativa:active {
+    cursor: grabbing;
+}
+
+.bola-interativa:focus-visible {
+    outline: 3px solid #d4af37;
+    outline-offset: 5px;
+}
+
+.bola-interativa::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+            rgba(212, 175, 55, 0.38),
+            rgba(212, 175, 55, 0.08) 55%,
+            transparent 75%);
+    opacity: 0.65;
+    animation: brilhoBola 1.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.bola-interativa::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    z-index: -2;
+    border: 2px solid rgba(212, 175, 55, 0.55);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bola-interativa.efeito-impacto::after {
+    animation: ondaImpacto 0.55s ease-out;
+}
+
+.bola-interativa.efeito-impacto {
+    filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.8));
+}
+
+.particula-bola {
+    position: fixed;
+    z-index: 99998;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e5c45b;
+    box-shadow: 0 0 10px #d4af37;
+    pointer-events: none;
+    animation: sumirParticula 0.55s ease-out forwards;
+}
+
+@keyframes sumirParticula {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0) translateY(-15px);
+    }
+}
+
+@keyframes brilhoBola {
+
+    0%,
+    100% {
+        transform: scale(0.95);
+        opacity: 0.35;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 0.8;
+    }
+}
+
+@keyframes ondaImpacto {
+    0% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
+
+
+/* =================================
+   RANKING — PRETO E DOURADO
+================================= */
+
+.secao-ranking {
+    background: linear-gradient(145deg, #080808, #171717);
+    border: 1px solid #8f7025;
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+}
+
+.titulo-ranking {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.etiqueta-ranking {
+    display: inline-block;
+    color: #d4af37;
+    border: 1px solid #a9872c;
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.titulo-ranking h2 {
+    color: #ffffff;
+    font-size: 27px;
+    margin: 16px 0 10px;
+    font-weight: 900;
+}
+
+.titulo-ranking h2 span {
+    color: #d4af37;
+}
+
+.titulo-ranking p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.tabela-ranking {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cabecalho-ranking,
+.linha-ranking {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) 140px;
+    align-items: center;
+    gap: 15px;
+}
+
+.cabecalho-ranking {
+    color: #d4af37;
+    padding: 12px 20px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.linha-ranking {
+    background: linear-gradient(110deg, #202020, #111111);
+    border: 1px solid #34302a;
+    border-radius: 14px;
+    padding: 17px 20px;
+    color: #fff;
+    transition: 0.25s ease;
+}
+
+.linha-ranking:hover {
+    border-color: #d4af37;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.12);
+}
+
+.posicao-ranking {
+    display: flex;
+    align-items: center;
+}
+
+.medalha-ranking {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.medalha-ranking.primeiro {
+    color: #111;
+    background: linear-gradient(135deg, #ffe58a, #c99b25);
+}
+
+.medalha-ranking.segundo {
+    color: #111;
+    background: linear-gradient(135deg, #eeeeee, #999999);
+}
+
+.medalha-ranking.terceiro {
+    color: #fff;
+    background: linear-gradient(135deg, #bd8150, #754322);
+}
+
+.medalha-ranking.quarto {
+    color: #d4af37;
+    background: #292318;
+    border: 1px solid #8f7025;
+}
+
+.nome-time-ranking {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.nome-time-ranking strong {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.escudo-ranking {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+    flex-shrink: 0;
+    padding: 5px;
+    border-radius: 10px;
+    background: #292929;
+    border: 1px solid #514323;
+}
+
+.total-ranking {
+    color: #d4af37;
+    text-align: right;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.total-ranking small {
+    display: block;
+    color: #999;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ranking-vazio {
+    color: #bbb;
+    text-align: center;
+    padding: 30px 15px;
+    background: #171717;
+    border: 1px dashed #806626;
+    border-radius: 14px;
+}
+
+.rodape-ranking {
+    color: #9b803c;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-top: 22px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+    .secao-ranking {
+        padding: 20px 12px;
+    }
+
+    .titulo-ranking h2 {
+        font-size: 20px;
+    }
+
+    .cabecalho-ranking,
+    .linha-ranking {
+        grid-template-columns: 48px minmax(0, 1fr) 85px;
+        gap: 8px;
+        padding: 12px 9px;
+    }
+
+    .cabecalho-ranking {
+        font-size: 9px;
+    }
+
+    .medalha-ranking {
+        width: 35px;
+        height: 35px;
+        font-size: 12px;
+    }
+
+    .nome-time-ranking {
+        gap: 8px;
+    }
+
+    .nome-time-ranking strong {
+        font-size: 12px;
+    }
+
+    .escudo-ranking {
+        width: 32px;
+        height: 32px;
+    }
+
+    .total-ranking {
+        font-size: 17px;
+    }
+
+    .total-ranking small {
+        font-size: 8px;
+    }
+}
+
+
+/* RANKING COM O MESMO FUNDO DO CARROSSEL */
+
+.secao-ranking {
+    background: #14243a;
+    border: 1px solid #344b68;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.linha-ranking {
+    background: #192d47;
+    border: 1px solid #344b68;
+}
+
+.linha-ranking:hover {
+    background: #203854;
+    border-color: #d4af37;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.cabecalho-ranking {
+    color: #d4af37;
+}
+
+.nome-time-ranking strong {
+    color: #ffffff;
+}
+
+.total-ranking {
+    color: #d4af37;
+}
+
+.total-ranking small {
+    color: #c5d0df;
+}
+
+.ranking-vazio {
+    background: #14243a;
+    border-color: #d4af37;
+}
+
+.rodape-ranking {
+    color:
+        #d4af37;
+}
+
+
+#copiar-codigo {
+    padding: 10px 15px;
+    background: #d4af37;
+    color: #0b1728;
+    border: none;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#copiar-codigo:hover {
+    background: #f0d16b;
+    transform: translateY(-2px);
+}
+
+
+/* ==================================================
+   RESPONSIVIDADE GERAL — SISTEMA DO TORCEDOR
+   DESKTOP • NOTEBOOK • TABLET • CELULAR
+================================================== */
+
+/* BASE */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+    font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+    overflow-wrap: break-word;
+}
+
+section,
+main,
+header,
+footer {
+    min-width: 0;
+}
+
+/* CONTEÚDOS E PAINÉIS */
+
+.container,
+.conteudo,
+.conteudo-principal,
+.secao,
+.secao-estadios {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card,
+.cartao-estadio,
+.card-estadio,
+.painel-confirmacao,
+.caixa-recuperacao {
+    min-width: 0;
+}
+
+/* FORMULÁRIOS */
+
+form {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+}
+
+button,
+input[type="submit"] {
+    cursor: pointer;
+}
+
+/* ESTÁDIOS */
+
+#lista-estadios {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.galeria-estadio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.conteudo-modal-estadio {
+    width: min(100%, 850px);
+}
+
+/* BOTÕES E CONTROLES */
+
+.botoes-sucesso,
+.controles-carteirinha {
+    flex-wrap: wrap;
+}
+
+/* NOTEBOOKS E TELAS MÉDIAS */
+
+@media (max-width: 1100px) {
+
+    .container,
+    .conteudo,
+    .conteudo-principal,
+    .secao,
+    .secao-estadios {
+        max-width: 100%;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    #lista-estadios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+
+    .container,
+    .conteudo,
+    .conteudo-principal,
+    .secao,
+    .secao-estadios {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    h1 {
+        font-size: clamp(25px, 5vw, 34px);
+    }
+
+    h2 {
+        font-size: clamp(21px, 4vw, 28px);
+    }
+
+    .banner-principal {
+        min-height: 320px;
+        padding: 35px 18px;
+    }
+
+    .conteudo-banner h1 {
+        font-size: clamp(25px, 5vw, 34px);
+    }
+
+    #lista-estadios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .conteudo-modal-estadio {
+        max-height: 88vh;
+        padding: 22px 16px;
+    }
+
+    .galeria-estadio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .botoes-sucesso {
+        gap: 10px;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .container,
+    .conteudo,
+    .conteudo-principal,
+    .secao,
+    .secao-estadios {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    #lista-estadios {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        padding: 15px;
+    }
+
+    .cartao-estadio,
+    .card-estadio {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .cartao-estadio img,
+    .imagem-card-estadio {
+        max-width: 100%;
+    }
+
+    .galeria-estadio {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .galeria-estadio img,
+    .item-galeria-estadio img {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .conteudo-modal-estadio {
+        width: 100%;
+        max-height: 90vh;
+        padding: 20px 14px;
+        border-radius: 12px;
+    }
+
+    .conteudo-modal-estadio h2 {
+        font-size: 23px;
+    }
+
+    .banner-principal {
+        min-height: 280px;
+        padding: 28px 14px;
+    }
+
+    .conteudo-banner h1 {
+        font-size: clamp(23px, 7vw, 30px);
+    }
+
+    .botoes-sucesso {
+        flex-direction: column;
+        width: 100%;
+        padding: 0 8px;
+    }
+
+    .botoes-sucesso button,
+    .botoes-sucesso a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .painel-confirmacao {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto 28px;
+        padding: 28px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        background: linear-gradient(145deg, #142943, #0b1728);
+
+        border: 1px solid rgba(212, 175, 55, 0.65);
+        border-radius: 18px;
+
+        box-shadow:
+            0 0 12px rgba(212, 175, 55, 0.18),
+            0 0 30px rgba(212, 175, 55, 0.10),
+            0 15px 40px rgba(0, 0, 0, 0.4);
+
+        transition: 0.3s ease;
+    }
+
+    .painel-confirmacao:hover {
+        box-shadow:
+            0 0 18px rgba(212, 175, 55, 0.30),
+            0 0 40px rgba(212, 175, 55, 0.16),
+            0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .codigo-acesso {
+        max-width: 100%;
+    }
+
+    .campo-recuperacao {
+        width: 100%;
+    }
+
+    .voltar-inicio,
+    .link-recuperacao {
+        max-width: 100%;
+    }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 380px) {
+
+    .container,
+    .conteudo,
+    .conteudo-principal,
+    .secao,
+    .secao-estadios {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .conteudo-card-estadio {
+        padding: 14px;
+    }
+
+    .conteudo-card-estadio h3 {
+        font-size: 18px;
+    }
+
+    .codigo-acesso {
+        gap: 7px;
+        padding: 12px 8px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.botao-historico {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 18px;
+    padding: 15px 18px;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    color: #d4af37;
+    background: transparent;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.botao-historico:hover {
+    background: #d4af37;
+    color: #0b1728;
+    transform: translateY(-2px);
+}
+
+/* CAMPO DE SENHA COM BOTÃO MOSTRAR */
+.campo-senha {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    gap: 8px;
+}
+
+.campo-senha input {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.campo-senha button {
+    width: auto;
+    min-width: 95px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    background: #d4af37;
+    color: #0b1728;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.campo-senha button:hover {
+    background: #f0d36b;
+    transform: translateY(-1px);
+}
+
+.campo-senha button:active {
+    transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+    .campo-senha button {
+        min-width: 80px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+}
+
+.campo-senha {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.campo-senha input {
+    flex: 1;
+    min-width: 0;
+}
+
+.campo-senha button {
+    width: 100px;
+    margin: 0;
+    padding: 10px;
+    background: #d4af37;
+    color: #0b1728;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ÁREA DOS CAMPOS DE SENHA */
+.area-senhas {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* LABEL DOS CAMPOS */
+.area-senhas label {
+    display: block;
+    color: #d4af37;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+/* CAMPOS DE SENHA */
+.area-senhas input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 12px 15px;
+    border: 1px solid #52647a;
+    border-radius: 8px;
+    background: #0b1728;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
+
+/* EFEITO AO CLICAR */
+.area-senhas input:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.35);
+}
+
+/* BOTÃO ÚNICO */
+.mostrar-senha {
+    display: block;
+    width: 100%;
+    position: static;
+    transform: none;
+    margin-top: 10px;
+    padding: 10px;
+    background: #0b1728;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.mostrar-senha:hover {
+    background: #1b304a;
+    color: #ffe28a;
+}
+
+
+/* ==========================================
+   PADRONIZAÇÃO COMPLEMENTAR DO CADASTRO
+   NÃO ALTERA AS CARTEIRINHAS
+========================================== */
+
+.pagina-cadastro .caixa-cadastro {
+    background: linear-gradient(145deg, #14243a, #0b1728);
+    border: 1px solid #d4af37;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* CAMPOS DE SENHA */
+
+.pagina-cadastro .area-senhas {
+    width: 100%;
+    margin: 22px 0;
+}
+
+.pagina-cadastro .area-senhas label {
+    display: block;
+    margin: 15px 0 8px;
+    color: #d4af37;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.pagina-cadastro .area-senhas input {
+    width: 100%;
+    height: 49px;
+    padding: 12px 15px;
+    border: 1px solid #405875;
+    border-radius: 8px;
+    background: #0b1728;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+}
+
+.pagina-cadastro .area-senhas input:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+/* BOTÃO ÚNICO PARA MOSTRAR AS DUAS SENHAS */
+
+.pagina-cadastro .botao-mostrar-senhas {
+    width: 100%;
+    min-height: 43px;
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    background: #d4af37;
+    color: #0b1728;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pagina-cadastro .botao-mostrar-senhas:hover {
+    background: #f0d16b;
+}
+
+/* ÁREA DA FOTO */
+
+.pagina-cadastro .campo-foto {
+    margin-top: 25px;
+    padding: 18px;
+    background: #14243a;
+    border: 1px solid #344b68;
+    border-radius: 10px;
+}
+
+.pagina-cadastro .campo-foto p {
+    color: #b8c5d6;
+    line-height: 1.6;
+}
+
+/* RESPONSIVIDADE DO CADASTRO */
+
+@media (max-width: 600px) {
+    .pagina-cadastro {
+        padding: 20px 12px;
+    }
+
+    .pagina-cadastro .caixa-cadastro {
+        padding: 25px 18px;
+    }
+
+    .pagina-cadastro .cabecalho-cadastro h1 {
+        font-size: 23px;
+    }
+
+    .pagina-cadastro .campo-foto {
+        padding: 13px;
+    }
+}
+
+
+/* =========================================
+   PÁGINA MEU HISTÓRICO
+   PADRÃO VISUAL DO SISTEMA DO TORCEDOR
+   ========================================= */
+
+
+.pagina-historico {
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+    background: #0b1728;
+    color: #ffffff;
+    padding: 30px 15px;
+    box-sizing: border-box;
+}
+
+/* ILUMINAÇÃO ANIMADA DO ESTÁDIO */
+.pagina-historico::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(ellipse at 15% 20%,
+            rgba(35, 110, 180, 0.35), transparent 38%),
+        radial-gradient(ellipse at 85% 25%,
+            rgba(212, 175, 55, 0.20), transparent 35%),
+        radial-gradient(ellipse at 50% 100%,
+            rgba(20, 90, 150, 0.35), transparent 50%),
+        linear-gradient(135deg, #081321, #142b47, #0b1728);
+
+    background-size: 200% 200%;
+    animation: luzEstadio 12s ease-in-out infinite alternate;
+}
+
+/* BOLA ATRAVESSANDO O CAMPO */
+.pagina-historico::after {
+    content: "⚽";
+    position: fixed;
+    left: -70px;
+    bottom: 8%;
+    z-index: -1;
+    font-size: 48px;
+    opacity: 0.35;
+    pointer-events: none;
+    animation: bolaCampo 14s linear infinite;
+}
+
+@keyframes luzEstadio {
+    0% {
+        background-position: 0% 50%;
+        filter: brightness(0.85);
+    }
+
+    100% {
+        background-position: 100% 50%;
+        filter: brightness(1.2);
+    }
+}
+
+@keyframes bolaCampo {
+    0% {
+        transform: translateX(0) rotate(0deg);
+    }
+
+    100% {
+        transform: translateX(calc(100vw + 150px)) rotate(720deg);
+    }
+}
+
+
+.pagina-historico .historico-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 45px auto;
+}
+
+.pagina-historico .historico-caixa {
+    background: rgba(20, 36, 58, 0.93);
+    backdrop-filter: blur(8px);
+    border-radius: 16px;
+    padding: 35px;
+    color: #ffffff;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.pagina-historico .historico-caixa h1 {
+    color: #d4af37;
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.pagina-historico .historico-caixa>p {
+    text-align: center;
+    color: #b8c5d6;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.pagina-historico .historico-caixa label {
+    display: block;
+    margin: 17px 0 8px;
+    color: #d4af37;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.pagina-historico .historico-caixa input {
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #405875;
+    background: #0b1728;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+.pagina-historico .historico-caixa input:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+/* CAMPO DE SENHA E BOTÃO MOSTRAR */
+
+.pagina-historico .campo-senha {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    gap: 9px;
+}
+
+.pagina-historico .campo-senha input {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+}
+
+.pagina-historico .campo-senha button {
+    flex: 0 0 105px;
+    width: 105px;
+    height: 48px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+    background: #d4af37;
+    color: #0b1728;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* BOTÃO CONSULTAR */
+
+.pagina-historico .historico-caixa form>button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 22px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #d4af37;
+    color: #0b1728;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pagina-historico .historico-caixa button:hover {
+    background: #f0d16b;
+}
+
+/* MENSAGEM DE ERRO */
+
+.pagina-historico .erro-historico {
+    background: #7f1d1d;
+    color: #ffffff;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+/* CARTÕES DO HISTÓRICO */
+
+.pagina-historico .cartao-historico {
+    background: #0b1728;
+    border: 1px solid #405875;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 18px;
+}
+
+.pagina-historico .cartao-historico h3 {
+    color: #d4af37;
+    margin-bottom: 12px;
+}
+
+.pagina-historico .cartao-historico p {
+    color: #b8c5d6;
+    text-align: left;
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+.pagina-historico .status-historico {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.pagina-historico .status-valida {
+    background: #14532d;
+    color: #bbf7d0;
+}
+
+.pagina-historico .status-vencida {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+.pagina-historico .status-indefinido {
+    background: #374151;
+    color: #ffffff;
+}
+
+.pagina-historico .link-consulta {
+    display: inline-block;
+    margin-top: 12px;
+    color: #d4af37;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.pagina-historico .link-consulta:hover {
+    text-decoration: underline;
+}
+
+.pagina-historico .voltar-historico {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #d4af37;
+    text-decoration: none;
+}
+
+.pagina-historico .voltar-historico:hover {
+    color: #f0d16b;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .pagina-historico {
+        padding: 15px 10px;
+    }
+
+    .pagina-historico .historico-container {
+        margin: 20px auto;
+    }
+
+    .pagina-historico .historico-caixa {
+        padding: 24px 17px;
+    }
+
+    .pagina-historico .historico-caixa h1 {
+        font-size: 25px;
+    }
+
+    .pagina-historico .campo-senha button {
+        flex-basis: 90px;
+        width: 90px;
+        font-size: 12px;
+    }
+}
+
+/* MENU COM TRÊS OPÇÕES */
+
+.opcoes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.opcoes .card {
+    width: auto;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* TABLETS */
+@media (max-width: 900px) {
+    .opcoes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .opcoes {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+/* BOTÃO DE RECUPERAÇÃO DE ACESSO */
+.recuperar-acesso {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.recuperar-acesso a {
+    display: inline-block;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #d4af37, #f5d76e);
+    color: #101827;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    border-radius: 10px;
+    border: 1px solid #f5d76e;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.25);
+    transition: all 0.25s ease;
+}
+
+.recuperar-acesso a:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #f5d76e, #d4af37);
+    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.4);
+}
+
+.recuperar-acesso a:active {
+    transform: scale(0.97);
+}
+
+/* ANIMAÇÃO DOS CARDS DO MENU */
+
+.opcoes .card {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.opcoes.opcoes-visiveis .card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.opcoes.opcoes-visiveis .card:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.opcoes.opcoes-visiveis .card:nth-child(2) {
+    transition-delay: 0.3s;
+}
+
+.opcoes.opcoes-visiveis .card:nth-child(3) {
+    transition-delay: 0.5s;
+}
+
+/* ANIMAÇÃO DO BANNER PRINCIPAL */
+
+.conteudo-banner>* {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.conteudo-banner.banner-visivel>* {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.conteudo-banner.banner-visivel>*:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.conteudo-banner.banner-visivel>*:nth-child(2) {
+    transition-delay: 0.3s;
+}
+
+.conteudo-banner.banner-visivel>*:nth-child(3) {
+    transition-delay: 0.5s;
+}
+
+.conteudo-banner.banner-visivel>*:nth-child(4) {
+    transition-delay: 0.7s;
+}
+
+/* CAIXA DE AVISO - SISTEMA NÃO OFICIAL */
+
+.letreiro-seguranca {
+    width: 90%;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 15px 0;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    background: linear-gradient(135deg, #180008, #25000c);
+    border: 1px solid #ff1744;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 8px rgba(255, 23, 68, 0.7),
+        0 0 20px rgba(255, 23, 68, 0.25);
+}
+
+.texto-letreiro {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+
+    color: #ff365f;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+
+    text-shadow: 0 0 8px #ff1744;
+
+    animation: movimentoLetreiro 28s linear infinite;
+}
+
+@keyframes movimentoLetreiro {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@media (max-width: 600px) {
+    .letreiro-seguranca {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .texto-letreiro {
+        font-size: 12px;
+    }
+}
+
+
+/* AVISO DE SEGURANÇA PADRÃO */
+
+.aviso-seguranca {
+    width: 90%;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 17px;
+    box-sizing: border-box;
+    text-align: center;
+    background: #19070b;
+    border: 1px solid #ff1744;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(255, 23, 68, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.aviso-seguranca strong {
+    display: block;
+    color: #ff365f;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 8px #ff1744;
+}
+
+.aviso-seguranca p {
+    color: #ffd6de;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+.aviso-seguranca .aviso-destaque {
+    color: #ff365f;
+    font-weight: 900;
+}
+
+@media (max-width: 600px) {
+    .aviso-seguranca {
+        width: 94%;
+        padding: 13px;
+    }
+}

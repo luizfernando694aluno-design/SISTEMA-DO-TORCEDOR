@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Sistema do Torcedor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<script src="{{ url_for('static', filename='bola.js') }}"></script>
+
+<body class="pagina-cadastro">
+
+    <div class="fundo-bandeiras" aria-hidden="true">
+
+        <img class="bandeira bandeira-1" src="https://flagcdn.com/br.svg" alt="">
+        <img class="bandeira bandeira-2" src="https://flagcdn.com/ar.svg" alt="">
+        <img class="bandeira bandeira-3" src="https://flagcdn.com/uy.svg" alt="">
+        <img class="bandeira bandeira-4" src="https://flagcdn.com/co.svg" alt="">
+        <img class="bandeira bandeira-5" src="https://flagcdn.com/cl.svg" alt="">
+        <img class="bandeira bandeira-6" src="https://flagcdn.com/mx.svg" alt="">
+
+        <img class="bandeira bandeira-7" src="https://flagcdn.com/pt.svg" alt="">
+        <img class="bandeira bandeira-8" src="https://flagcdn.com/es.svg" alt="">
+        <img class="bandeira bandeira-9" src="https://flagcdn.com/fr.svg" alt="">
+        <img class="bandeira bandeira-10" src="https://flagcdn.com/de.svg" alt="">
+        <img class="bandeira bandeira-11" src="https://flagcdn.com/it.svg" alt="">
+        <img class="bandeira bandeira-12" src="https://flagcdn.com/gb.svg" alt="">
+        <img class="bandeira bandeira-13" src="https://flagcdn.com/nl.svg" alt="">
+        <img class="bandeira bandeira-14" src="https://flagcdn.com/be.svg" alt="">
+        <img class="bandeira bandeira-15" src="https://flagcdn.com/hr.svg" alt="">
+        <img class="bandeira bandeira-16" src="https://flagcdn.com/rs.svg" alt="">
+
+        <img class="bandeira bandeira-17" src="https://flagcdn.com/jp.svg" alt="">
+        <img class="bandeira bandeira-18" src="https://flagcdn.com/kr.svg" alt="">
+        <img class="bandeira bandeira-19" src="https://flagcdn.com/us.svg" alt="">
+        <img class="bandeira bandeira-20" src="https://flagcdn.com/ca.svg" alt="">
+        <img class="bandeira bandeira-21" src="https://flagcdn.com/ma.svg" alt="">
+        <img class="bandeira bandeira-22" src="https://flagcdn.com/eg.svg" alt="">
+        <img class="bandeira bandeira-23" src="https://flagcdn.com/au.svg" alt="">
+        <img class="bandeira bandeira-24" src="https://flagcdn.com/sa.svg" alt="">
+        <img class="bandeira bandeira-25" src="https://flagcdn.com/ch.svg" alt="">
+        <img class="bandeira bandeira-26" src="https://flagcdn.com/tr.svg" alt="">
+
+    </div>
+
+    <main class="cadastro-container">
+
+        {% include 'aviso_seguranca.html' %}
+
+        <div class="cadastro-identidade">
+
+        </div>
+
+        <section class="caixa-cadastro">
+
+            <div class="icone-cadastro">
+                <span>ST</span>
+            </div>
+
+            <header class="cabecalho-cadastro">
+                <span class="subtitulo-cadastro">FAÇA PARTE DESSA HISTÓRIA</span>
+                <h1>CRIAR <span>CARTEIRINHA</span></h1>
+                <p>Registre sua paixão pelo futebol e faça parte do Sistema do Torcedor.</p>
+            </header>
+
+            {% if erro %}
+            <div class="mensagem-erro">
+                <span>!</span>
+                {{ erro }}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/cadastro" enctype="multipart/form-data"
+                onsubmit="return mostrarCarregamento()">
+
+                <h2 class="titulo-dados">SEUS DADOS</h2>
+
+                <div class="campo-cadastro">
+                    <label for="nome">NOME COMPLETO</label>
+                    <input type="text" id="nome" name="nome" placeholder="Digite seu nome"
+                        value="{{ dados.get('nome', '') if dados else '' }}" style="text-transform: uppercase;"
+                        required>
+                </div>
+
+                <div class="campo-cadastro">
+                    <label for="time">QUAL TIME VOCÊ TORCE?</label>
+
+                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                        <input type="text" id="time" name="time" placeholder="Digite o nome do seu time"
+                            value="{{ dados.get('time', '') if dados else '' }}"
+                            style="text-transform: uppercase; flex: 1; min-width: 180px;" required>
+
+                        <button type="button" onclick="buscarTime()">
+                            BUSCAR ESCUDO
+                        </button>
+                    </div>
+
+                    <input type="hidden" id="time_id" name="time_id">
+                    <input type="hidden" id="escudo_url" name="escudo_url">
+
+                    <p>ID selecionado: <span id="teste-id">vazio</span></p>
+                    <p>Escudo selecionado: <span id="teste-escudo">vazio</span></p>
+
+                    <div id="resultado-time" style="margin-top: 12px;"></div>
+                </div>
+
+                <div class="campo-cadastro">
+                    <label for="desde">DESDE QUANDO VOCÊ TORCE?</label>
+                    <input type="number" id="desde" name="desde" placeholder="Ex.: 2015"
+                        value="{{ dados.get('desde', '') if dados else '' }}" min="1900" required>
+                </div>
+
+                <div class="campo-cadastro">
+                    <label for="nota">QUAL NOTA VOCÊ SE DÁ COMO TORCEDOR? (0 A 10)</label>
+                    <input type="number" id="nota" name="nota" placeholder="Digite uma nota de 0 a 10"
+                        value="{{ dados.get('nota', '') if dados else '' }}" min="0" max="10" step="1" required>
+                </div>
+
+
+                <div class="campo-cadastro">
+                    <label for="cpf">CPF</label>
+
+                    <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00"
+                        value="{{ dados.get('cpf', '') if dados else '' }}" maxlength="14" oninput="formatarCPF(this)"
+                        required>
+
+                    <small>Seu CPF identificará sua conta e seu histórico de carteirinhas.</small>
+                </div>
+
+
+                <div class="campo-cadastro">
+                    <label for="codigo_anterior">CÓDIGO DA CARTEIRINHA ANTERIOR</label>
+
+                    <input type="text" id="codigo_anterior" name="codigo_anterior"
+                        placeholder="Informe somente se já possui cadastro antigo" maxlength="4" pattern="[0-9]{4}"
+                        inputmode="numeric">
+
+                    <small>
+                        Obrigatório somente para quem já possui carteirinha antiga
+                        e ainda não criou uma senha.
+                    </small>
+                </div>
+
+                <div class="area-senhas">
+
+                    <label for="senha">CRIAR SENHA</label>
+                    <input type="password" id="senha" name="senha" minlength="5" placeholder="Crie sua senha" required>
+
+                    <label for="confirmar_senha">CONFIRMAR SENHA</label>
+                    <input type="password" id="confirmar_senha" name="confirmar_senha" minlength="5"
+                        placeholder="Confirme sua senha" required>
+
+                    <button type="button" id="botaoMostrar" class="botao-mostrar-senhas" onclick="alternarSenhas()">
+                        MOSTRAR SENHAS
+                    </button>
+
+                </div>
+
+                <!-- FOTO OBRIGATÓRIA -->
+
+                <div class="campo-foto">
+
+
+
+                    <p>Escolha uma foto dos seus arquivos ou tire uma fotografia pela câmera.</p>
+
+                    <input type="file" id="foto_arquivo" name="foto" accept="image/jpeg,image/png,image/webp" required>
+
+                    <hr>
+
+                    <label>OU TIRE UMA FOTO NA HORA:</label>
+
+                    <button type="button" id="abrirCamera">
+                        ABRIR CÂMERA
+                    </button>
+
+                    <video id="videoCamera" autoplay playsinline
+                        style="display:none; width:100%; max-width:350px; margin-top:15px; border-radius:10px;">
+                    </video>
+
+                    <button type="button" id="tirarFoto" style="display:none;">
+                        TIRAR FOTO
+                    </button>
+
+                    <button type="button" id="fecharCamera" style="display:none;">
+                        FECHAR CÂMERA
+                    </button>
+
+                    <canvas id="canvasFoto" style="display:none;"></canvas>
+
+                    <div>
+                        <img id="previewFoto" alt="Pré-visualização da foto"
+                            style="display:none; width:150px; margin-top:15px; border-radius:10px;">
+                    </div>
+
+                </div>
+                <button type="submit" class="botao-cadastrar">
+                    <span>CRIAR MINHA CARTEIRINHA</span>
+                    <span class="seta-cadastro">→</span>
+                </button>
+
+            </form>
+
+            <div class="divisor-cadastro"></div>
+
+            <a href="/" class="voltar-inicio">
+                <span>←</span> VOLTAR AO MENU INICIAL
+            </a>
+
+        </section>
+
+        <footer class="rodape-cadastro">
+            PAIXÃO, HISTÓRIA E TRADIÇÃO EM UM SÓ LUGAR.
+        </footer>
+
+    </main>
+
+    <!-- CARREGAMENTO -->
+
+    <div class="carregamento" id="carregamento">
+        <div class="spinner"></div>
+        <h2>CRIANDO SUA CARTEIRINHA...</h2>
+        <p>AGUARDE UM MOMENTO!</p>
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        let cameraStream = null;
+
+        const video = document.getElementById("videoCamera");
+        const canvas = document.getElementById("canvasFoto");
+        const arquivoFoto = document.getElementById("foto_arquivo");
+        const preview = document.getElementById("previewFoto");
+
+        // FORMATAR CPF
+
+        function formatarCPF(campo) {
+
+            let cpf = campo.value.replace(/\D/g, "").slice(0, 11);
+
+            cpf = cpf.replace(/(\d{3})(\d)/, "$1.$2");
+            cpf = cpf.replace(/(\d{3})(\d)/, "$1.$2");
+            cpf = cpf.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+            campo.value = cpf;
+        }
+
+        // ABRIR CÂMERA
+
+        document.getElementById("abrirCamera").addEventListener("click", async function () {
+
+            try {
+
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    alert("Seu navegador não permite acessar a câmera neste endereço. Utilize localhost ou HTTPS.");
+                    return;
+                }
+
+                fecharCamera();
+
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: "user"
+                    },
+                    audio: false
+                });
+
+                video.srcObject = cameraStream;
+
+                await video.play();
+
+                video.style.display = "block";
+
+                document.getElementById("tirarFoto").style.display = "block";
+                document.getElementById("fecharCamera").style.display = "block";
+
+            } catch (erro) {
+
+                alert("Não foi possível abrir a câmera. Verifique as permissões do navegador.");
+
+                fecharCamera();
+            }
+
+        });
+
+        // TIRAR FOTO
+
+        document.getElementById("tirarFoto").addEventListener("click", function () {
+
+            if (!video.videoWidth) {
+                alert("Aguarde a câmera iniciar.");
+                return;
+            }
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            const contexto = canvas.getContext("2d");
+
+            contexto.drawImage(video, 0, 0);
+
+            canvas.toBlob(function (blob) {
+
+                if (!blob) {
+                    alert("Não foi possível capturar a foto.");
+                    return;
+                }
+
+                const foto = new File([blob], "foto-torcedor.jpg", {
+                    type: "image/jpeg"
+                });
+
+                const transferencia = new DataTransfer();
+
+                transferencia.items.add(foto);
+
+                arquivoFoto.files = transferencia.files;
+
+                preview.src = URL.createObjectURL(blob);
+                preview.style.display = "block";
+
+                fecharCamera();
+
+            }, "image/jpeg", 0.90);
+
+        });
+
+        // FECHAR CÂMERA
+
+        function fecharCamera() {
+
+            if (cameraStream) {
+
+                cameraStream.getTracks().forEach(track => track.stop());
+
+                cameraStream = null;
+            }
+
+            video.srcObject = null;
+            video.style.display = "none";
+
+            document.getElementById("tirarFoto").style.display = "none";
+            document.getElementById("fecharCamera").style.display = "none";
+        }
+
+        document.getElementById("fecharCamera").addEventListener("click", fecharCamera);
+
+        // CARREGAMENTO DO CADASTRO
+
+        function mostrarCarregamento() {
+
+            const formulario = document.querySelector(".caixa-cadastro form");
+
+            if (!formulario.reportValidity()) {
+                return false;
+            }
+
+            const botao = formulario.querySelector("button[type='submit']");
+
+            botao.disabled = true;
+
+            document.getElementById("carregamento").classList.add("ativo");
+
+            setTimeout(function () {
+
+                formulario.submit();
+
+            }, 3000);
+
+            return false;
+        }
+
+    </script>
+
+    <script>
+        async function buscarTime() {
+            const campoTime = document.getElementById("time");
+            const timeId = document.getElementById("time_id");
+            const escudoUrl = document.getElementById("escudo_url");
+            const resultado = document.getElementById("resultado-time");
+
+            const nome = campoTime.value.trim();
+
+            timeId.value = "";
+            escudoUrl.value = "";
+            resultado.innerHTML = "";
+
+            if (nome.length < 3) {
+                resultado.textContent = "Digite pelo menos 3 letras.";
+                return;
+            }
+
+            resultado.textContent = "Buscando time...";
+
+            try {
+                const resposta = await fetch(
+                    `/buscar-time?q=${encodeURIComponent(nome)}`
+                );
+
+                const dados = await resposta.json();
+
+                if (!resposta.ok) {
+                    resultado.textContent = dados.erro || "Time não encontrado.";
+                    return;
+                }
+
+                campoTime.value = dados.nome || nome;
+                timeId.value = dados.id || "";
+                escudoUrl.value = dados.escudo || "";
+                document.getElementById("teste-id").textContent = timeId.value;
+                document.getElementById("teste-escudo").textContent = escudoUrl.value;
+
+                resultado.innerHTML = "";
+
+                if (dados.escudo) {
+                    const imagem = document.createElement("img");
+                    imagem.src = dados.escudo;
+                    imagem.alt = "Escudo do " + dados.nome;
+                    imagem.style.width = "75px";
+                    imagem.style.height = "75px";
+                    imagem.style.objectFit = "contain";
+
+                    const texto = document.createElement("p");
+                    texto.textContent = dados.nome + " — " + (dados.pais || "");
+
+                    resultado.appendChild(imagem);
+                    resultado.appendChild(texto);
+                } else {
+                    resultado.textContent = "Time encontrado, mas sem escudo disponível.";
+                }
+
+            } catch (erro) {
+                resultado.textContent = "Erro de conexão ao buscar o time.";
+            }
+        }
+
+        // Se o usuário alterar o nome depois da busca, limpa a seleção anterior.
+        document.getElementById("time").addEventListener("input", function () {
+            document.getElementById("time_id").value = "";
+            document.getElementById("escudo_url").value = "";
+            document.getElementById("resultado-time").innerHTML = "";
+        });
+    </script>
+
+    <script>
+        function alternarSenhas() {
+            const senha = document.getElementById("senha");
+            const confirmar = document.getElementById("confirmar_senha");
+            const botao = document.getElementById("botaoMostrar");
+
+            const mostrar = senha.type === "password";
+
+            senha.type = mostrar ? "text" : "password";
+            confirmar.type = mostrar ? "text" : "password";
+
+            botao.textContent = mostrar ? "OCULTAR SENHAS" : "MOSTRAR SENHAS";
+        }
+    </script>
+
+</body>
+
+</html>

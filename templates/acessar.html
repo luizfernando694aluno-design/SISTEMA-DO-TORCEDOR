@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Acessar Carteirinha | Sistema do Torcedor</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<script src="{{ url_for('static', filename='bola.js') }}"></script>
+
+<body class="pagina-acesso">
+
+    <div class="fundo-escudos" aria-hidden="true">
+
+        <!-- BRASIL -->
+        <img class="escudo escudo-1"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Clube_de_Regatas_do_Flamengo_logo.svg" alt="">
+        <img class="escudo escudo-2"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Botafogo_de_Futebol_e_Regatas_logo.svg" alt="">
+        <img class="escudo escudo-3"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Clube_Atl%C3%A9tico_Mineiro_logo.svg" alt="">
+        <img class="escudo escudo-4"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Cruzeiro_Esporte_Clube_%28logo%29.svg" alt="">
+        <img class="escudo escudo-5" src="https://commons.wikimedia.org/wiki/Special:FilePath/Palmeiras_logo.svg"
+            alt="">
+        <img class="escudo escudo-6"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Official_Logo_of_Sport_Club_Corinthians_Paulista_crest_2026.png"
+            alt="">
+        <img class="escudo escudo-7"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%A3o_Paulo_Futebol_Clube_logo_%282022%29.svg"
+            alt="">
+        <img class="escudo escudo-8"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Escudo_do_Sport_Club_Internacional.svg" alt="">
+
+        <!-- EUROPA -->
+        <img class="escudo escudo-9"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/FC_Barcelona_%28crest%29.svg" alt="">
+        <img class="escudo escudo-10" src="https://commons.wikimedia.org/wiki/Special:FilePath/Liverpool_FC.svg" alt="">
+        <img class="escudo escudo-11"
+            src="https://commons.wikimedia.org/wiki/Special:FilePath/Manchester_United_F.C._logo.svg" alt="">
+        <img class="escudo escudo-12" src="https://commons.wikimedia.org/wiki/Special:FilePath/Real_Madrid_CF.svg"
+            alt="">
+
+    </div>
+
+    <main class="acesso-container">
+
+        {% include 'aviso_seguranca.html' %}
+
+        <div class="acesso-identidade">
+
+
+
+        </div>
+
+        <section class="caixa-acesso">
+
+            <div class="icone-acesso">
+                <span>ST</span>
+            </div>
+
+            <div class="cabecalho-acesso">
+
+                <span class="subtitulo-acesso">
+                    ÁREA DO TORCEDOR
+                </span>
+
+                <h1>ACESSAR <span>CARTEIRINHA</span></h1>
+
+                <p>
+                    Entre na sua área e consulte sua identificação
+                    oficial de torcedor.
+                </p>
+
+            </div>
+
+            {% if erro %}
+            <div class="mensagem-erro">
+                <span>!</span>
+                {{ erro }}
+            </div>
+            {% endif %}
+
+            {% if not recuperacao %}
+
+            <form action="/acessar" method="POST" onsubmit="return mostrarCarregamento()">
+                <div class="campo-acesso">
+                    <label for="codigo">CÓDIGO DO TORCEDOR</label>
+                    <input type="text" id="codigo" name="codigo" maxlength="4" inputmode="numeric" pattern="[0-9]{4}"
+                        placeholder="0000" autocomplete="off" required>
+                    <small>Digite os 4 números do seu código de acesso.</small>
+                </div>
+
+                <button type="submit" class="botao-acessar">
+                    <span>ACESSAR MINHA CARTEIRINHA</span>
+                    <span class="seta-acesso">→</span>
+                </button>
+            </form>
+
+            {% else %}
+
+            <div class="recuperacao-acesso">
+
+                <div class="icone-alerta">!</div>
+
+                <h2>RECUPERAR ACESSO</h2>
+
+                <p>
+                    Você atingiu o número máximo de tentativas.
+                    Recupere seu acesso para consultar sua carteirinha.
+                </p>
+
+                <a href="/recuperarcpf" class="botao-recuperar">
+                    RECUPERAR CARTEIRINHA →
+                </a>
+
+                <a href="/acessar" class="botao-tentar">
+                    TENTAR NOVAMENTE
+                </a>
+
+            </div>
+
+            {% endif %}
+
+            <a href="{{ url_for('historico_carteirinhas') }}" class="botao-historico">
+                <span>MEU HISTÓRICO DE CARTEIRINHAS</span>
+                <span>→</span>
+            </a>
+
+            <div class="divisor-acesso"></div>
+
+            <a href="/" class="voltar-inicio">
+                <span>←</span> VOLTAR AO MENU INICIAL
+            </a>
+
+        </section>
+
+        <footer class="rodape-acesso">
+            PAIXÃO, HISTÓRIA E TRADIÇÃO EM UM SÓ LUGAR.
+        </footer>
+
+    </main>
+
+    <div class="carregamento" id="carregamento">
+
+        <div class="spinner"></div>
+
+        <h2>CONSULTANDO SUA CARTEIRINHA...</h2>
+
+        <p>AGUARDE UM MOMENTO!</p>
+
+    </div>
+
+    <script>
+        function mostrarCarregamento() {
+            const codigo = document.getElementById("codigo");
+
+            if (!codigo || !codigo.checkValidity()) {
+                return false;
+            }
+
+            const formulario = codigo.closest("form");
+            const botao = formulario.querySelector("button[type='submit']");
+
+            document.getElementById("carregamento").classList.add("ativo");
+
+            botao.disabled = true;
+
+            setTimeout(function () {
+                formulario.submit();
+            }, 3000);
+
+            return false;
+        }
+    </script>
+
+</body>
+
+</html>

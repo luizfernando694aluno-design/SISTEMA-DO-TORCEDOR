@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema do Torcedor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const elementos = [
+            {
+                seletor: ".secao-ranking",
+                classe: "ranking-visivel"
+            },
+            {
+                seletor: ".secao-estadios",
+                classe: "estadios-visiveis"
+            },
+            {
+                seletor: ".opcoes",
+                classe: "opcoes-visiveis"
+            },
+            {
+                seletor: ".conteudo-banner",
+                classe: "banner-visivel"
+            }
+        ];
+
+        const observador = new IntersectionObserver(function (entradas) {
+
+            entradas.forEach(function (entrada) {
+
+                const classe = entrada.target.dataset.animacaoClasse;
+
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add(classe);
+                } else {
+                    entrada.target.classList.remove(classe);
+                }
+
+            });
+
+        }, {
+            threshold: 0.15
+        });
+
+        elementos.forEach(function (item) {
+
+            const elemento = document.querySelector(item.seletor);
+
+            if (elemento) {
+                elemento.dataset.animacaoClasse = item.classe;
+                observador.observe(elemento);
+            }
+
+        });
+
+    });
+</script>
+
+<script src="{{ url_for('static', filename='bola.js') }}"></script>
+
+<body>
+
+
+    <!-- BANNER PRINCIPAL -->
+    <header class="banner-principal">
+
+        <div class="conteudo-banner">
+
+            <h1 class="titulo-principal">
+                SISTEMA <span>DO TORCEDOR</span>
+            </h1>
+
+            <p>Uma plataforma feita para quem vive o futebol!</p>
+
+            <p>Paixão, história e tradição em um só lugar.</p>
+
+            <div class="botoes-banner">
+
+                <a href="/cadastro" class="botao-banner">
+                    CRIAR CARTEIRINHA
+                </a>
+
+                <a href="/acessar" class="botao-banner botao-secundario">
+                    ACESSAR CARTEIRINHA
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    </header>
+
+    <!-- LETREIRO DE SEGURANÇA -->
+    <div class="letreiro-seguranca">
+        <div class="texto-letreiro">
+            ⚠ SISTEMA NÃO OFICIAL —
+            NÃO INFORME DADOS PESSOAIS REAIS —
+            UTILIZE SOMENTE DADOS FICTÍCIOS PARA TESTES —
+
+        </div>
+    </div>
+
+
+    <main>
+
+
+        <main>
+
+            <!-- APRESENTAÇÃO -->
+            <section class="apresentacao-menu">
+
+                <h2>O FUTEBOL NOS CONECTA!</h2>
+
+                <p>Faça parte da nossa comunidade de torcedores.</p>
+
+            </section>
+
+
+            <!-- ACESSO ÀS OPÇÕES DO SISTEMA -->
+            <section class="opcoes">
+
+                <a href="/cadastro" class="card">
+                    <h3>CRIAR CARTEIRINHA</h3>
+                    <p>Cadastre-se e tenha sua carteirinha de torcedor.</p>
+                </a>
+
+                <a href="/acessar" class="card">
+                    <h3>ACESSAR CARTEIRINHA</h3>
+                    <p>Consulte sua carteirinha já cadastrada.</p>
+                </a>
+
+                <a href="{{ url_for('historico_carteirinhas') }}" class="card">
+                    <h3>MEU HISTÓRICO</h3>
+                    <p>Consulte todas as suas carteirinhas e acompanhe seu histórico.</p>
+                </a>
+
+            </section>
+
+
+            <!-- RANKING DOS TIMES -->
+            <section class="secao-ranking">
+
+                <div class="titulo-ranking">
+                    <span class="etiqueta-ranking">RANKING DA TORCIDA</span>
+
+                    <h2>OS 4 TIMES COM MAIS <span>TORCEDORES</span></h2>
+
+                    <p>Confira quais clubes lideram nossa comunidade.</p>
+                </div>
+
+                <div class="tabela-ranking">
+
+                    <div class="cabecalho-ranking">
+                        <span>POSIÇÃO</span>
+                        <span>TIME</span>
+                        <span>TORCEDORES</span>
+                    </div>
+
+                    {% if ranking_times %}
+
+                    {% for time in ranking_times %}
+
+                    <div class="linha-ranking">
+
+                        <div class="posicao-ranking">
+                            {% if loop.index == 1 %}
+                            <span class="medalha-ranking primeiro">1º</span>
+                            {% elif loop.index == 2 %}
+                            <span class="medalha-ranking segundo">2º</span>
+                            {% elif loop.index == 3 %}
+                            <span class="medalha-ranking terceiro">3º</span>
+                            {% else %}
+                            <span class="medalha-ranking quarto">4º</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="nome-time-ranking">
+
+                            {% if time.escudo %}
+                            <img src="{{ time.escudo }}" alt="Escudo do {{ time.nome }}" class="escudo-ranking"
+                                loading="lazy">
+                            {% else %}
+                            <span class="escudo-ranking">{{ time.nome[:3] }}</span>
+                            {% endif %}
+
+                            <strong>{{ time.nome }}</strong>
+                        </div>
+
+                        <div class="total-ranking">
+                            {{ time.total }}
+                            <small>
+                                {% if time.total == 1 %}
+                                torcedor
+                                {% else %}
+                                torcedores
+                                {% endif %}
+                            </small>
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                    {% else %}
+
+                    <div class="ranking-vazio">
+                        O ranking aparecerá quando houver torcedores cadastrados.
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+                <p class="rodape-ranking">
+                    CLASSIFICAÇÃO ATUALIZADA AUTOMATICAMENTE PELOS CADASTROS.
+                </p>
+
+            </section>
+
+            <!-- ESTÁDIOS DO MUNDO -->
+            <section class="secao-estadios">
+
+                <div class="titulo-estadios">
+
+                    <span class="etiqueta-estadios">
+                        <span class="linha-dourada"></span>
+                        DESTINOS DO FUTEBOL
+                        <span class="linha-dourada"></span>
+                    </span>
+
+                    <h2>
+                        OS GRANDES PALCOS
+                        <span>DO FUTEBOL MUNDIAL</span>
+                    </h2>
+
+                    <p>
+                        Conheça estádios históricos, arenas impressionantes
+                        e lugares onde a história do futebol foi escrita.
+                    </p>
+
+                </div>
+
+                <!-- FILTROS -->
+                <div class="filtros-estadios">
+
+                    <button class="filtro-estadio ativo" data-regiao="todos">
+                        TODOS
+                    </button>
+
+                    <button class="filtro-estadio" data-regiao="brasil">
+                        BRASIL
+                    </button>
+
+                    <button class="filtro-estadio" data-regiao="europa">
+                        EUROPA
+                    </button>
+
+                    <button class="filtro-estadio" data-regiao="america-sul">
+                        AMÉRICA DO SUL
+                    </button>
+
+                    <button class="filtro-estadio" data-regiao="america-norte">
+                        AMÉRICA DO NORTE
+                    </button>
+
+                    <button class="filtro-estadio" data-regiao="asia">
+                        ÁSIA E ORIENTE MÉDIO
+                    </button>
+
+                    <button class="filtro-estadio" data-regiao="africa">
+                        ÁFRICA
+                    </button>
+
+                    <button class="filtro-estadio" data-regiao="oceania">
+                        OCEANIA
+                    </button>
+
+                </div>
+
+                <!-- CONTADOR -->
+                <div class="indicadores-estadios" id="indicadores-estadios"></div>
+
+                <!-- CARROSSEL -->
+                <div class="carrossel-estadios">
+
+                    <button class="seta-estadio" id="estadio-anterior" type="button" aria-label="Estádio anterior">
+                        &#10094;
+                    </button>
+
+                    <div class="lista-estadios" id="lista-estadios">
+                        <!-- Estádios carregados pelo JavaScript -->
+                    </div>
+
+                    <button class="seta-estadio" id="estadio-proximo" type="button" aria-label="Próximo estádio">
+                        &#10095;
+                    </button>
+
+                </div>
+
+                <!-- PROGRESSO -->
+                <div class="progresso-carrossel-estadios">
+                    <span id="progresso-estadios"></span>
+                </div>
+
+            </section>
+
+
+        </main>
+
+        <!-- JANELA DE DETALHES DO ESTÁDIO -->
+        <div class="modal-estadio" id="modal-estadio" aria-hidden="true">
+
+            <div class="conteudo-modal-estadio">
+
+                <button class="fechar-modal-estadio" id="fechar-modal-estadio" type="button" aria-label="Fechar">
+                    &times;
+                </button>
+
+                <div id="detalhes-estadio">
+
+                    <!-- Informações carregadas pelo JavaScript -->
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <script src="{{ url_for('static', filename='estadios.js') }}"></script>
+        <script src="{{ url_for('static', filename='bola.js') }}"></script>
+
+</body>
+
+</html>

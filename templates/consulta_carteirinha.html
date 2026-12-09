@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultar Carteirinha</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 30px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle at top, #1c3554, transparent 55%),
+                #081321;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .consulta {
+            width: 100%;
+            max-width: 520px;
+            padding: 35px 25px;
+            text-align: center;
+            background: linear-gradient(145deg, #142943, #0b1728);
+            border: 1px solid rgba(212, 175, 55, .6);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+        }
+
+        .selo {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            color: #f5d77a;
+            font-size: 30px;
+        }
+
+        h1 {
+            color: #f5d77a;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .subtitulo {
+            color: #b8c5d6;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .status {
+            padding: 12px;
+            margin-bottom: 22px;
+            border: 1px solid #d4af37;
+            border-radius: 9px;
+            color: #f5d77a;
+            font-weight: bold;
+            background: rgba(212, 175, 55, .08);
+        }
+
+        .dados {
+            text-align: left;
+        }
+
+        .campo {
+            padding: 13px 5px;
+            border-bottom: 1px solid rgba(212, 175, 55, .2);
+        }
+
+        .campo span {
+            display: block;
+            margin-bottom: 5px;
+            color: #9eafc4;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .campo strong {
+            color: white;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .codigo {
+            color: #f5d77a !important;
+            letter-spacing: 4px;
+            font-size: 23px !important;
+        }
+
+        .aviso {
+            margin-top: 25px;
+            color: #9eafc4;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .voltar {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 13px 25px;
+            background: linear-gradient(135deg, #c9a646, #f5d77a);
+            border-radius: 8px;
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media(max-width: 450px) {
+            .consulta {
+                padding: 28px 18px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+        }
+
+        .foto-torcedor {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .foto-torcedor img {
+            width: 130px;
+            height: 160px;
+            object-fit: cover;
+            border: 3px solid #d4af37;
+            border-radius: 10px;
+        }
+
+        .status-carteirinha {
+            display: inline-block;
+            padding: 10px 22px;
+            margin: 15px auto;
+            border-radius: 8px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .status-carteirinha.valida {
+            color: #16a34a;
+            background: #dcfce7;
+            border: 1px solid #16a34a;
+        }
+
+        .status-carteirinha.vencida {
+            color: #dc2626;
+            background: #fee2e2;
+            border: 1px solid #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="consulta">
+
+        <div class="selo">✓</div>
+
+        <h1>CARTEIRINHA DO TORCEDOR</h1>
+
+        <p class="subtitulo">
+            CONSULTA DE IDENTIFICAÇÃO DIGITAL
+        </p>
+
+        <div class="status">
+            ✓ REGISTRO ENCONTRADO
+        </div>
+
+        <div class="dados">
+
+            {% if torcedor.get('FOTO') %}
+            <div class="foto-torcedor">
+                <img src="{{ url_for('static', filename=torcedor['FOTO']) }}" alt="Foto do torcedor">
+            </div>
+            {% endif %}
+
+            <div class="status-carteirinha {{ 'valida' if status == 'VÁLIDA' else 'vencida' }}">
+                {{ status }}
+            </div>
+
+            <div class="campo">
+                <span>NOME DO TORCEDOR</span>
+                <strong>{{ torcedor["NOME"] }}</strong>
+            </div>
+
+            {% if torcedor.get('CPF') %}
+            <div class="campo">
+                <strong>CPF:</strong>
+                <span>
+                    ***.***.***-{{ torcedor['CPF'][-2:] }}
+                </span>
+            </div>
+            {% endif %}
+
+            <div class="campo">
+                <span>TIME</span>
+                <strong>{{ torcedor["TIME"] }}</strong>
+            </div>
+
+            <div class="campo">
+                <span>TORCEDOR DESDE</span>
+                <strong>{{ torcedor["DESDE"] }}</strong>
+            </div>
+
+            <div class="campo">
+                <span>ANOS DE TORCIDA</span>
+                <strong>{{ torcedor["ANO DE TORCIDA"] }} ANOS</strong>
+            </div>
+
+            <div class="campo">
+                <span>CÓDIGO DE IDENTIFICAÇÃO</span>
+                <strong class="codigo">{{ torcedor["CODIGO"] }}</strong>
+            </div>
+
+
+            <div class="campo">
+                <span>EMISSÃO</span>
+                <strong>{{ torcedor.get("DATA EMISSAO", "NÃO INFORMADA") }}</strong>
+            </div>
+
+            <div class="campo">
+                <span>VALIDADE</span>
+                <strong>{{ torcedor.get("DATA VALIDADE", "NÃO INFORMADA") }}</strong>
+            </div>
+
+        </div>
+
+        <p class="aviso">
+            Esta página confirma a existência de um cadastro
+            no Sistema do Torcedor. Não substitui documentos oficiais.
+        </p>
+
+        <a href="/" class="voltar">VOLTAR AO INÍCIO</a>
+
+    </main>
+
+
+</body>
+
+</html>

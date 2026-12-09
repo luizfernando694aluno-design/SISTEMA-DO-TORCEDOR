@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Carteirinha | Sistema do Torcedor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<script src="{{ url_for('static', filename='bola.js') }}"></script>
+<body class="pagina-recuperacao">
+
+    <div class="fundo-jogadores" aria-hidden="true">
+
+        <!-- LENDAS DO FUTEBOL -->
+        <span class="nome-jogador jogador-1">PELÉ</span>
+        <span class="nome-jogador jogador-2">MARADONA</span>
+        <span class="nome-jogador jogador-3">ZICO</span>
+        <span class="nome-jogador jogador-4">GARRINCHA</span>
+        <span class="nome-jogador jogador-5">ROMÁRIO</span>
+        <span class="nome-jogador jogador-6">RONALDO</span>
+        <span class="nome-jogador jogador-7">RONALDINHO</span>
+        <span class="nome-jogador jogador-8">ZIDANE</span>
+        <span class="nome-jogador jogador-9">CRUYFF</span>
+        <span class="nome-jogador jogador-10">BECKENBAUER</span>
+        <span class="nome-jogador jogador-11">EUSÉBIO</span>
+        <span class="nome-jogador jogador-12">DI STÉFANO</span>
+
+        <!-- FUTEBOL ATUAL -->
+        <span class="nome-jogador jogador-13">MESSI</span>
+        <span class="nome-jogador jogador-14">CRISTIANO RONALDO</span>
+        <span class="nome-jogador jogador-15">NEYMAR</span>
+        <span class="nome-jogador jogador-16">MBAPPÉ</span>
+        <span class="nome-jogador jogador-17">HAALAND</span>
+        <span class="nome-jogador jogador-18">VINI JR.</span>
+        <span class="nome-jogador jogador-19">BELLINGHAM</span>
+        <span class="nome-jogador jogador-20">LAMINE YAMAL</span>
+        <span class="nome-jogador jogador-21">SALAH</span>
+        <span class="nome-jogador jogador-22">DE BRUYNE</span>
+        <span class="nome-jogador jogador-23">LEWANDOWSKI</span>
+        <span class="nome-jogador jogador-24">MODRIĆ</span>
+
+    </div>
+
+    <main class="recuperacao-container">
+
+        <div class="recuperacao-identidade">
+
+        </div>
+
+        <section class="caixa-recuperacao">
+
+            <div class="icone-recuperacao">
+                <span>ST</span>
+            </div>
+
+            {% if not buscou %}
+
+            <header class="cabecalho-recuperacao">
+                <span class="subtitulo-recuperacao">ÁREA DO TORCEDOR</span>
+                <h1>RECUPERAR <span>CARTEIRINHA</span></h1>
+                <p>Informe seu CPF cadastrado para localizar sua identificação de torcedor.</p>
+            </header>
+
+            <form action="/recuperarcpf" method="POST" id="form-recuperar">
+
+                <div class="campo-recuperacao">
+                    <label for="cpf">CPF DO TORCEDOR</label>
+                    <input type="text" id="cpf" name="cpf" maxlength="14" inputmode="numeric"
+                        placeholder="000.000.000-00" autocomplete="off" required>
+                    <small>Digite o CPF utilizado no cadastro da carteirinha.</small>
+                </div>
+
+                <button type="submit" id="botao-recuperar" class="botao-recuperar-novo">
+                    <span>LOCALIZAR MINHA CARTEIRINHA</span>
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            {% endif %}
+
+            {% if buscou and torcedor %}
+
+            <div class="resultado-recuperacao sucesso-recuperacao">
+
+                <div class="simbolo-resultado">✓</div>
+
+                <span class="subtitulo-recuperacao">CONSULTA CONCLUÍDA</span>
+
+                <h1>CARTEIRINHA <span>ENCONTRADA!</span></h1>
+
+                <div class="dados-encontrados">
+                    <div>
+                        <small>NOME DO TORCEDOR</small>
+                        <strong>{{ torcedor["NOME"] }}</strong>
+                    </div>
+
+                    <div>
+                        <small>CÓDIGO DA CARTEIRINHA</small>
+
+                        <strong class="codigo-encontrado" id="codigo-torcedor">
+                            {{ torcedor["CODIGO"] }}
+                        </strong>
+
+                        <button type="button" class="botao-copiar-codigo" onclick="copiarCodigo()" id="botao-copiar">
+                            <span>▣</span> COPIAR CÓDIGO
+                        </button>
+                    </div>
+                </div>
+
+                <p>Seus dados foram localizados. Utilize o código para acessar sua carteirinha.</p>
+
+                <a href="/acessar" class="botao-recuperar-novo link-recuperacao">
+                    ACESSAR MINHA CARTEIRINHA →
+                </a>
+
+            </div>
+
+            {% elif buscou %}
+
+            <div class="resultado-recuperacao erro-recuperacao">
+
+                <div class="simbolo-resultado">!</div>
+
+                <span class="subtitulo-recuperacao">CONSULTA NÃO LOCALIZADA</span>
+
+                <h1>CPF <span>NÃO ENCONTRADO</span></h1>
+
+                <p>Não encontramos uma carteirinha vinculada ao CPF informado. Confira os números e tente novamente.</p>
+
+                <a href="/recuperarcpf" class="botao-recuperar-novo link-recuperacao">
+                    TENTAR NOVAMENTE →
+                </a>
+
+            </div>
+
+            {% endif %}
+
+            <div class="divisor-recuperacao"></div>
+
+            <a href="/acessar" class="voltar-inicio">
+                ← VOLTAR PARA ACESSAR COM CÓDIGO
+            </a>
+
+            <a href="/" class="voltar-inicio">
+                VOLTAR AO MENU INICIAL
+            </a>
+
+        </section>
+
+        <footer class="rodape-recuperacao">
+            A HISTÓRIA DO FUTEBOL VIVE EM CADA TORCEDOR.
+        </footer>
+
+    </main>
+
+    <div class="carregamento" id="carregamento">
+        <div class="spinner"></div>
+        <h2>PROCURANDO CARTEIRINHA...</h2>
+        <p>CONSULTANDO SEUS DADOS. AGUARDE!</p>
+    </div>
+
+    <script>
+        const campoCPF = document.getElementById("cpf");
+
+        if (campoCPF) {
+            campoCPF.addEventListener("input", function () {
+                let cpf = campoCPF.value.replace(/\D/g, "").slice(0, 11);
+
+                cpf = cpf.replace(/(\d{3})(\d)/, "$1.$2");
+                cpf = cpf.replace(/(\d{3})(\d)/, "$1.$2");
+                cpf = cpf.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+                campoCPF.value = cpf;
+            });
+        }
+
+        const formulario = document.getElementById("form-recuperar");
+
+        if (formulario) {
+            formulario.addEventListener("submit", function (evento) {
+                if (!formulario.checkValidity()) {
+                    return;
+                }
+
+                evento.preventDefault();
+
+                const botao = document.getElementById("botao-recuperar");
+                botao.disabled = true;
+
+                document.getElementById("carregamento").classList.add("ativo");
+
+                setTimeout(function () {
+                    formulario.submit();
+                }, 3000);
+            });
+        }
+
+
+        async function copiarCodigo() {
+            const elementoCodigo = document.getElementById("codigo-torcedor");
+            const botao = document.getElementById("botao-copiar");
+
+            if (!elementoCodigo || !botao) {
+                return;
+            }
+
+            const codigo = elementoCodigo.textContent.trim();
+
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(codigo);
+                } else {
+                    const campo = document.createElement("textarea");
+
+                    campo.value = codigo;
+                    campo.style.position = "fixed";
+                    campo.style.left = "-9999px";
+
+                    document.body.appendChild(campo);
+                    campo.focus();
+                    campo.select();
+
+                    const sucesso = document.execCommand("copy");
+                    campo.remove();
+
+                    if (!sucesso) {
+                        throw new Error("Falha ao copiar");
+                    }
+                }
+
+                botao.innerHTML = "✓ CÓDIGO COPIADO!";
+                botao.classList.add("copiado");
+
+            } catch (erro) {
+                botao.innerHTML = "ERRO AO COPIAR";
+                console.error("Erro ao copiar código:", erro);
+            }
+
+            setTimeout(() => {
+                botao.innerHTML = "▣ COPIAR CÓDIGO";
+                botao.classList.remove("copiado");
+            }, 2500);
+        }
+
+
+    </script>
+
+</body>
+
+</html>
